@@ -1,0 +1,190 @@
+# 财税与咨询服务场景选型配置
+# 每个场景在内部将所用指标按参与模型做 min-max 归一化后加权（权重之和=100），
+# 仅用于场景内推荐排序，绝不冒充"跨榜通用总分"。
+disclaimer: "仅基于公开榜单数据的参考建议，不代表任何公司或机构政策；涉及客户数据、税务档案或保密信息时，必须严格遵守所在机构的数据分级、跨境传输与合规要求，并在内部环境复测后再上线。"
+
+scenarios:
+  - id: tax_law_qa
+    name: 税法法规检索问答
+    icon: scale
+    summary: 解读税收政策、法条衔接、优惠适用条件与跨境协定口径，要求中文准确、事实幻觉低、长法规条文不丢失。
+    metrics:
+      - key: arena_chinese
+        label: LMArena 中文盲测
+        weight: 28
+      - key: aa_legal
+        label: AA 法律指数
+        weight: 22
+      - key: simpleqa_verified
+        label: Epoch SimpleQA 事实性
+        weight: 20
+      - key: arena_factuality
+        label: LMArena 事实性
+        weight: 15
+      - key: context_length
+        label: 上下文长度（对数）
+        weight: 15
+        transform: log
+    min_metrics: 2
+    tip: 生产落地时务必叠加 RAG（现行法规库 + 发文文号引用），模型本身知识截止时间滞后于新政策。
+
+  - id: contract_review
+    name: 合同 / 长文档审阅
+    icon: file-text
+    summary: 逐条审查并购协议、转让定价报告、租赁/服务合同中的税务条款风险与前后矛盾。
+    metrics:
+      - key: arena_document
+        label: LMArena 长文档
+        weight: 30
+      - key: aa_legal
+        label: AA 法律指数
+        weight: 25
+      - key: arena_long_query
+        label: LMArena 长提问（风格控制）
+        weight: 20
+      - key: aa_intelligence
+        label: AA 综合智能
+        weight: 15
+      - key: context_length
+        label: 上下文长度（对数）
+        weight: 10
+        transform: log
+    min_metrics: 2
+    tip: 超过 100 页的合同时，优先选实际长上下文检索稳定（而非只标 1M 参数）且输入单价低的模型。
+
+  - id: tax_memo_writing
+    name: 税务备忘录与报告撰写
+    icon: pen
+    summary: 输出面向 CFO / 税务总监 / 管理层的书面意见、筹划方案、政策解读与汇报提纲。
+    metrics:
+      - key: arena_text_sc
+        label: LMArena 文本（风格控制）
+        weight: 25
+      - key: arena_chinese
+        label: LMArena 中文盲测
+        weight: 25
+      - key: aa_finance
+        label: AA 财会指数
+        weight: 20
+      - key: aa_strategy
+        label: AA 战略运营指数
+        weight: 15
+      - key: arena_writing
+        label: LMArena 写作
+        weight: 15
+    min_metrics: 2
+    tip: 务必看“风格控制”版本，避免选到只会堆砌标题/加粗、实质分析空洞的模型；终稿仍需专业复核。
+
+  - id: excel_modeling
+    name: Excel / 数据计算与建模
+    icon: calculator
+    summary: 编写复杂公式、Python/VBA 数据清洗脚本、税务测算表、敏感性分析与财报勾稽检查。
+    metrics:
+      - key: aa_finance
+        label: AA 财会指数
+        weight: 25
+      - key: aa_coding_agent
+        label: AA 编码 Agent 指数
+        weight: 25
+      - key: arena_math
+        label: LMArena 数学
+        weight: 20
+      - key: arena_coding
+        label: LMArena 编码
+        weight: 20
+      - key: epoch_eci
+        label: Epoch ECI
+        weight: 10
+    min_metrics: 2
+    tip: 严禁让大模型“口算”大表汇总！正确做法是让模型生成 Python/Excel 公式并执行验证。
+
+  - id: agent_automation
+    name: Agent 流程自动化
+    icon: workflow
+    summary: 跨系统执行报税前核对、凭证比对、多步检索、调用工具与异常处理的长链任务。
+    metrics:
+      - key: arena_agent
+        label: LMArena Agent
+        weight: 30
+      - key: aa_coding_agent
+        label: AA 编码 Agent 指数
+        weight: 25
+      - key: terminal_bench
+        label: Epoch Terminal-Bench
+        weight: 20
+      - key: swe_bench_verified
+        label: Epoch SWE-bench Verified
+        weight: 15
+      - key: aa_intelligence
+        label: AA 综合智能
+        weight: 10
+    min_metrics: 2
+    tip: Agent 场景失败成本高，高推理档位或旗舰模型通常比省钱更关键；对外提交动作须保留人工确认闸门。
+
+  - id: invoice_ocr
+    name: 票据 / 扫描件识别
+    icon: scan
+    summary: 解析增值税发票、水单、完税凭证、扫描 PDF、表格截图与财报附注图表。
+    metrics:
+      - key: arena_vision_ocr
+        label: LMArena 视觉 OCR
+        weight: 35
+      - key: arena_vision_diagram
+        label: LMArena 图表理解
+        weight: 25
+      - key: arena_vision
+        label: LMArena 视觉总榜
+        weight: 25
+      - key: arena_document
+        label: LMArena 长文档
+        weight: 15
+    min_metrics: 1
+    require_any: ["arena_vision_ocr", "arena_vision"]
+    tip: 中文增值税发票抬头、税号、价税合计建议与专用 OCR 引擎做双通道校验，并对金额做勾稽规则检查。
+
+  - id: bulk_classification
+    name: 大批量低成本分类打标
+    icon: layers
+    summary: 对海量进销项摘要、科目明细、合同清单、咨询工单进行批量初筛、分类与结构化抽取。
+    metrics:
+      - key: price_blended
+        label: 混合单价（越低越优，对数）
+        weight: 45
+        transform: log_asc
+      - key: aa_intelligence
+        label: AA 综合智能
+        weight: 25
+      - key: arena_text_sc
+        label: LMArena 文本（风格控制）
+        weight: 15
+      - key: aa_finance
+        label: AA 财会指数
+        weight: 15
+    min_metrics: 2
+    require_price: true
+    prefer_tier: flash
+    tip: 先用旗舰模型制定分类规则与少量黄金样本，再交 Flash 模型跑全量、抽检低置信度样本，成本可降 5–20 倍。
+
+  - id: sensitive_data
+    name: 客户数据敏感 / 私有化部署
+    icon: shield
+    summary: 涉及未公开财报、薪酬个税、并购标的或受监管数据时，优先评估可本地/专有云部署的开源权重或国内合规云模型。
+    metrics:
+      - key: aa_intelligence
+        label: AA 综合智能
+        weight: 25
+      - key: aa_finance
+        label: AA 财会指数
+        weight: 20
+      - key: aa_legal
+        label: AA 法律指数
+        weight: 15
+      - key: arena_chinese
+        label: LMArena 中文盲测
+        weight: 25
+      - key: arena_document
+        label: LMArena 长文档
+        weight: 15
+    min_metrics: 2
+    filter_mode: cn_or_open
+    tip: 开源权重 ≠ 可以直接用。部署前需核对许可协议、推理算力成本、安全加固、脱敏策略与机构信息安全审批。

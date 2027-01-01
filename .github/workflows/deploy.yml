@@ -1,0 +1,94 @@
+name: Update Data & Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 每天北京时间 08:30（UTC 00:30）自动抓取最新榜单并重新部署
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: '是否重新在线抓取最新榜单数据'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data != 'false')
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data != 'false')
+        run: pip install -r requirements.txt
+
+      - name: Fetch latest leaderboards & build JSON
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data != 'false')
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+        run: python -m pipeline.build
+
+      - name: Commit updated data snapshots
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data != 'false')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data data/raw data/unmapped.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): automated leaderboard snapshot refresh [skip ci]"
+            git push
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install frontend dependencies & build
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,148 @@
+# 榜单百科内容：帮助非评测背景的读者理解各榜口径、偏向、盲点与读数常识
+boards:
+  - id: artificial_analysis
+    name: Artificial Analysis 综合与行业指数
+    short_name: AA 指数
+    maintainer: Artificial Analysis（独立评测机构）
+    url: https://artificialanalysis.ai/
+    method_type: 综合客观基准（独立复测）
+    update_freq: 按新模型发布滚动更新
+    access_note: 本站当前经由 OpenRouter 公开 API 获取其内嵌快照；配置 AA_API_KEY 后可直连官方 v2 免费接口。使用均须署名并链回原站。
+    measures:
+      - 综合智能指数（Intelligence Index）：由知识工作、编码、科学、通用知识与推理四大支柱等权构成（v5 框架），覆盖 AA-Briefcase、FrontierCode-AA、Terminal-Bench、HLE-Diamond、AA-Omniscience 等。
+      - 行业分项指数：Coding Agent、Finance & Accounting（财会）、Legal（法律）、Strategy & Ops（战略运营）、Economics（经济）、Engineering（工程）、Multilingual（多语言）、Healthcare、Cyber 等。
+    bias_and_blindspots:
+      - 以英文任务和专业知识工作为主，中文本土法规/公文语境权重较低。
+      - "综合指数每次升级大版本（如 v4 → v5）会淘汰已饱和题库，跨大版本分数不可直接比较。"
+      - 同一模型的“高推理档位”往往比默认档位分高，但也显著更慢、更贵。
+    how_to_read:
+      - 综合指数高 ≠ 每一项都强；选型时直接看对应分项（如财税看 Finance & Accounting + Legal）。
+      - 注意把分数和 API 单价结合看（本站“旗舰 vs Flash”散点图）。
+      - 本站展示的分数均来自第三方统一环境复测（pass@1），与厂商发布会自报分不是同一口径。
+    metrics_covered:
+      - aa_intelligence
+      - aa_coding_agent
+      - aa_finance
+      - aa_legal
+      - aa_strategy
+      - aa_economics
+      - aa_multilingual
+
+  - id: lmarena
+    name: LMArena 真人盲测排行榜
+    short_name: LMArena
+    maintainer: LMArena / Arena.ai（原 LMSYS Chatbot Arena，CC-BY）
+    url: https://lmarena.ai/
+    dataset_url: https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
+    method_type: 真人盲测投票（Bradley-Terry 统计模型）
+    update_freq: 随投票持续更新，HF 数据集定期快照
+    access_note: 直接读取官方 Hugging Face 公开数据集 parquet（CC-BY 许可，需署名）。
+    measures:
+      - Text 总榜：真实用户在不知模型身份的情况下两两对比回答并投票。
+      - Text Style Control（风格控制）：剥离回答长度、加粗、标题、列表等排版偏好后的排名。
+      - WebDev / Code、Vision（多模态看图）、Document（长文档问答）、Agent（智能体）、Search（联网搜索与事实性）。
+    bias_and_blindspots:
+      - "测的是“普通用户的第一眼满意度”，对语气流畅、排版好看有天然偏好（所以看风格控制版更接近真实质量）。"
+      - 投票用户多为全球开发者与 AI 爱好者，中文专业财税题目占比有限。
+      - 新模型刚上线时投票数少，置信区间宽，排名可能波动较大。
+    how_to_read:
+      - "最重要的一条：看 95% 置信区间！如果两个模型分差在 20 分以内且区间重叠，基本可以当作“体感打平”，不要纠结第 2 和第 4 名。"
+      - Style Control 排名相比原始 Text 排名大幅下降的模型，通常是“写得长/排版漂亮但实质提升不大”。
+      - 同样要留意同模型不同档位（如 High / Max / Thinking），本站会自动归并到同一模型并记录取分变体。
+    metrics_covered:
+      - arena_text
+      - arena_text_sc
+      - arena_webdev
+      - arena_vision
+      - arena_document
+      - arena_agent
+      - arena_search
+      - arena_factuality
+
+  - id: epoch_ai
+    name: Epoch AI Capabilities & Benchmarking Hub
+    short_name: Epoch AI
+    maintainer: Epoch AI（独立研究机构，CC BY）
+    url: https://epoch.ai/benchmarks/use-this-data
+    method_type: 单项硬基准汇总 + 长期能力指数（IRT）
+    update_freq: 定期发布 ZIP/CSV 数据包
+    access_note: 直接下载官方 benchmark_data.zip（CC BY 许可，需署名）。
+    measures:
+      - ECI（Epoch Capabilities Index）：基于项目反应理论（IRT），把不同时期、不同难度的基准拉到同一尺度上追踪长期进展。
+      - GPQA Diamond：博士级物理/生物/化学硬科学问答。
+      - SWE-bench Verified：真实 GitHub 仓库 Issue 代码修复成功率。
+      - FrontierMath / HLE（Humanity's Last Exam）：前沿数学与高难度跨学科推理。
+      - SimpleQA Verified：冷门事实精确问答，衡量“知不知道自己不知道”（抗幻觉）。
+      - Terminal-Bench：命令行环境多步任务完成率。
+    bias_and_blindspots:
+      - 部分外部基准（名称含 `_external`）由第三方机构提交或引用论文，评测脚手架（scaffold）和提示词可能不完全统一。
+      - 固定公开题库随时间可能被训练数据“污染”（模型背过题），新模型在老题库上的高分要打折扣。
+      - 极少收录国内中小型厂商模型，中文维度几乎空白。
+    how_to_read:
+      - "财税/法律场景尤其推荐结合 SimpleQA Verified 看事实幻觉率，不要只看推理题。"
+      - 百分比分数需看具体评测日期与提示词设置；不同基准的绝对分不能相加或平均。
+    metrics_covered:
+      - epoch_eci
+      - gpqa_diamond
+      - swe_bench_verified
+      - frontiermath
+      - hle
+      - simpleqa_verified
+      - terminal_bench
+
+  - id: openrouter
+    name: OpenRouter 模型目录与定价
+    short_name: OpenRouter
+    maintainer: OpenRouter
+    url: https://openrouter.ai/models
+    method_type: 聚合 API 实时报价与元数据
+    update_freq: 实时（本站按抓取时间快照）
+    access_note: 公开免鉴权端点 GET /api/v1/models。
+    measures:
+      - 输入/输出 Token 价格（USD / 百万 tokens）与缓存读取价。
+      - 最大上下文长度（context length）与支持模态（文本/图片/视频/音频）。
+      - 是否开源权重（is_open_weight）、知识截止日期、上线时间。
+    bias_and_blindspots:
+      - 价格反映 OpenRouter 平台路由的典型单价（部分开源模型由第三方推理商报价，可能低于官方）。
+      - 国内模型官方人民币定价有时与美元路由价有差异，做国内采购预算时建议以厂商官网报价二次核对。
+      - OpenRouter 未收录部分仅面向国内市场的闭源模型（如部分行业版或灰度版）。
+    how_to_read:
+      - "本站“旗舰 vs Flash”的性价比分析用 3:1 加权混合价（3 份输入 + 1 份输出 ÷ 4，模拟典型问答/文档场景），单位美元/百万 tokens。"
+      - 长文档（如合同审阅）场景中，输入成本占比更高，要同时看单价和上下文上限。
+    metrics_covered:
+      - price_in
+      - price_out
+      - price_blended
+      - context_length
+
+  - id: cn_benchmarks_note
+    name: 国内中文榜单（P3 待接入补充说明）
+    short_name: SuperCLUE / 司南
+    maintainer: SuperCLUE / 上海人工智能实验室 OpenCompass
+    url: https://www.superclueai.com/
+    dataset_url: https://opencompass.org.cn/
+    method_type: 中文生态综合评测（目前暂未自动接入）
+    update_freq: 月度报告为主
+    access_note: 这两家目前没有稳定的免鉴权公开 API；P1 阶段本站先用国外三大源中已收录的国内模型展示，后续 P3 可按月半自动提取补充。
+    measures:
+      - 中文语境理解、公文与行业知识、多轮对话、国内商用/闭源模型全覆盖（豆包、文心、混元、讯飞、商汤等）。
+    bias_and_blindspots:
+      - 口径与国外榜单不同，且部分细榜依赖 API/Web 测试；接入后同样只做并列展示，不与国外分数混合加总。
+    how_to_read:
+      - "在看本站“国内互比”时请留意：目前未在国际榜单出现的国内旗舰模型暂缺席，不代表该厂商没有强模型，而是国际评测覆盖度不足。"
+    metrics_covered: []
+
+# 读数常识（在榜单百科页顶部集中提示）
+reading_tips:
+  - title: 分差不大时，别迷信“第 1 名”
+    body: 真人盲测榜（LMArena）上，两个模型分差 ≤ 20 且 95% 置信区间重叠，在统计上基本打平。选型更应看价格、速度、延迟和数据合规。
+  - title: 综合分 ≠ 你的业务分
+    body: 数学奥赛或物理博士题（GPQA / FrontierMath）拿满分，不代表能审好一份中文增值税筹划备忘录。请优先看与任务匹配的分项指标。
+  - title: 警惕“变体刷屏”与“自报高分”
+    body: 同一模型常有 thinking / high / max / preview / batch 等变体。本站把同模型变体归并到一行（取最高分并注明变体），并严格只用第三方复测或公开数据集分数，不采信发布会海报数字。
+  - title: 绝不跨榜拼“总分”
+    body: Arena Elo（约 1200–1600）、AA 指数（0–100）、SWE-bench（0–100%）量纲和评测对象完全不同，直接相加或平均会制造虚假精度。本站所有主视图只做并列展示。
+  - title: 数据污染与时效衰减
+    body: 公开固定题库（MMLU、GSM8K 等老榜）已严重饱和并可能进过训练集，参考价值大降。优先看抗污染/滚动更新/真实任务类指标（如 AA v5、LMArena 风格控制、SimpleQA Verified、SWE-bench Verified）。
+  - title: 思考模型“多想”是有代价的
+    body: 开启高推理（high / xhigh / max）通常能明显抬高复杂题分数，但耗时与输出 token 费用可能翻几倍。大批量分类、初筛任务往往用 Flash/非思考档位更划算。

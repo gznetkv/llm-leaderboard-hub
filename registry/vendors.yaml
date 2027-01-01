@@ -1,0 +1,277 @@
+# 厂商注册表：定义标准 ID、中英文名称、国别（CN / Global）及匹配前缀
+vendors:
+  openai:
+    name: OpenAI
+    region: Global
+    country: US
+    openrouter_prefixes: ["openai", "~openai"]
+    arena_orgs: ["OpenAI"]
+    epoch_orgs: ["OpenAI"]
+  anthropic:
+    name: Anthropic
+    region: Global
+    country: US
+    openrouter_prefixes: ["anthropic", "~anthropic"]
+    arena_orgs: ["Anthropic"]
+    epoch_orgs: ["Anthropic"]
+  google:
+    name: Google DeepMind
+    region: Global
+    country: US
+    openrouter_prefixes: ["google", "~google"]
+    arena_orgs: ["Google", "Google DeepMind"]
+    epoch_orgs: ["Google DeepMind", "Google"]
+  xai:
+    name: xAI
+    region: Global
+    country: US
+    openrouter_prefixes: ["x-ai", "~x-ai"]
+    arena_orgs: ["xAI", "xai"]
+    epoch_orgs: ["xAI"]
+  meta:
+    name: Meta
+    region: Global
+    country: US
+    openrouter_prefixes: ["meta", "meta-llama"]
+    arena_orgs: ["Meta"]
+    epoch_orgs: ["Meta"]
+  mistral:
+    name: Mistral
+    region: Global
+    country: FR
+    openrouter_prefixes: ["mistralai"]
+    arena_orgs: ["Mistral", "Mistral AI"]
+    epoch_orgs: ["Mistral AI", "Mistral"]
+  amazon:
+    name: Amazon
+    region: Global
+    country: US
+    openrouter_prefixes: ["amazon"]
+    arena_orgs: ["Amazon"]
+    epoch_orgs: ["Amazon"]
+  microsoft:
+    name: Microsoft
+    region: Global
+    country: US
+    openrouter_prefixes: ["microsoft"]
+    arena_orgs: ["Microsoft", "Microsoft AI"]
+    epoch_orgs: ["Microsoft"]
+  nvidia:
+    name: NVIDIA
+    region: Global
+    country: US
+    openrouter_prefixes: ["nvidia"]
+    arena_orgs: ["Nvidia", "NVIDIA"]
+    epoch_orgs: ["NVIDIA"]
+  cohere:
+    name: Cohere
+    region: Global
+    country: CA
+    openrouter_prefixes: ["cohere"]
+    arena_orgs: ["Cohere"]
+    epoch_orgs: ["Cohere"]
+  thinkingmachines:
+    name: Thinking Machines
+    region: Global
+    country: US
+    openrouter_prefixes: ["thinkingmachines"]
+    arena_orgs: ["Thinking Machines", "ThinkingMachines"]
+    epoch_orgs: ["Thinking Machines"]
+  subquadratic:
+    name: Subquadratic
+    region: Global
+    country: US
+    openrouter_prefixes: ["subquadratic"]
+    arena_orgs: ["Subquadratic"]
+    epoch_orgs: ["Subquadratic"]
+  reka:
+    name: Reka
+    region: Global
+    country: US
+    openrouter_prefixes: ["rekaai"]
+    arena_orgs: ["Reka", "reka-ai"]
+    epoch_orgs: ["Reka"]
+  ibm:
+    name: IBM Granite
+    region: Global
+    country: US
+    openrouter_prefixes: ["ibm-granite"]
+    arena_orgs: ["IBM"]
+    epoch_orgs: ["IBM"]
+  perplexity:
+    name: Perplexity
+    region: Global
+    country: US
+    openrouter_prefixes: ["perplexity"]
+    arena_orgs: ["Perplexity"]
+    epoch_orgs: ["Perplexity"]
+  allenai:
+    name: Allen AI (Ai2)
+    region: Global
+    country: US
+    openrouter_prefixes: ["allenai"]
+    arena_orgs: ["Allen AI", "Ai2", "AllenAI"]
+    epoch_orgs: ["Allen Institute for AI", "AI2"]
+  sakana:
+    name: Sakana AI
+    region: Global
+    country: JP
+    openrouter_prefixes: ["sakana"]
+    arena_orgs: ["Sakana AI"]
+    epoch_orgs: ["Sakana AI"]
+  upstage:
+    name: Upstage
+    region: Global
+    country: KR
+    openrouter_prefixes: ["upstage"]
+    arena_orgs: ["Upstage"]
+    epoch_orgs: ["Upstage"]
+  kt:
+    name: KT
+    region: Global
+    country: KR
+    openrouter_prefixes: ["kt"]
+    arena_orgs: ["KT"]
+    epoch_orgs: ["KT"]
+  lg:
+    name: LG AI
+    region: Global
+    country: KR
+    openrouter_prefixes: ["lg"]
+    arena_orgs: ["LG AI Research"]
+    epoch_orgs: ["LG AI Research"]
+  reflection:
+    name: Reflection
+    region: Global
+    country: US
+    openrouter_prefixes: ["reflection"]
+    arena_orgs: ["Reflection"]
+    epoch_orgs: ["Reflection"]
+  primeintellect:
+    name: Prime Intellect
+    region: Global
+    country: US
+    openrouter_prefixes: ["prime-intellect"]
+    arena_orgs: ["Prime Intellect"]
+    epoch_orgs: ["Prime Intellect"]
+  liquid:
+    name: Liquid AI
+    region: Global
+    country: US
+    openrouter_prefixes: ["liquid"]
+    arena_orgs: ["Liquid AI", "Liquid"]
+    epoch_orgs: ["Liquid AI"]
+
+  # === 国内厂商 ===
+  deepseek:
+    name: DeepSeek 深度求索
+    region: CN
+    country: CN
+    openrouter_prefixes: ["deepseek", "~deepseek"]
+    arena_orgs: ["DeepSeek"]
+    epoch_orgs: ["DeepSeek"]
+  qwen:
+    name: 阿里通义 Qwen
+    region: CN
+    country: CN
+    openrouter_prefixes: ["qwen"]
+    arena_orgs: ["Alibaba", "Qwen", "Alibaba Cloud"]
+    epoch_orgs: ["Alibaba", "Alibaba Cloud", "Qwen"]
+  moonshot:
+    name: 月之暗面 Kimi
+    region: CN
+    country: CN
+    openrouter_prefixes: ["moonshotai", "~moonshotai"]
+    arena_orgs: ["Moonshot", "Moonshot AI", "MoonshotAI", "Kimi"]
+    epoch_orgs: ["Moonshot AI", "Moonshot"]
+  zhipu:
+    name: 智谱 GLM
+    region: CN
+    country: CN
+    openrouter_prefixes: ["z-ai", "~z-ai", "zhipu"]
+    arena_orgs: ["Z.ai", "Zhipu", "Zhipu AI", "THUDM", "zai", "tsinghua"]
+    epoch_orgs: ["Zhipu AI", "Z.ai"]
+  minimax:
+    name: MiniMax
+    region: CN
+    country: CN
+    openrouter_prefixes: ["minimax"]
+    arena_orgs: ["MiniMax"]
+    epoch_orgs: ["MiniMax"]
+  bytedance:
+    name: 字节豆包 Seed
+    region: CN
+    country: CN
+    openrouter_prefixes: ["bytedance", "bytedance-seed"]
+    arena_orgs: ["ByteDance", "ByteDance Seed", "Bytedance"]
+    epoch_orgs: ["ByteDance", "ByteDance Seed"]
+  tencent:
+    name: 腾讯混元 Hunyuan
+    region: CN
+    country: CN
+    openrouter_prefixes: ["tencent"]
+    arena_orgs: ["Tencent"]
+    epoch_orgs: ["Tencent"]
+  baidu:
+    name: 百度文心 ERNIE
+    region: CN
+    country: CN
+    openrouter_prefixes: ["baidu"]
+    arena_orgs: ["Baidu"]
+    epoch_orgs: ["Baidu"]
+  stepfun:
+    name: 阶跃星辰 StepFun
+    region: CN
+    country: CN
+    openrouter_prefixes: ["stepfun"]
+    arena_orgs: ["StepFun", "Stepfun"]
+    epoch_orgs: ["StepFun"]
+  xiaomi:
+    name: 小米 MiMo
+    region: CN
+    country: CN
+    openrouter_prefixes: ["xiaomi"]
+    arena_orgs: ["Xiaomi"]
+    epoch_orgs: ["Xiaomi"]
+  meituan:
+    name: 美团 LongCat
+    region: CN
+    country: CN
+    openrouter_prefixes: ["meituan"]
+    arena_orgs: ["Meituan"]
+    epoch_orgs: ["Meituan"]
+  inclusionai:
+    name: 蚂蚁 Ling / InclusionAI
+    region: CN
+    country: CN
+    openrouter_prefixes: ["inclusionai"]
+    arena_orgs: ["InclusionAI", "Ant Group", "ant-group"]
+    epoch_orgs: ["InclusionAI", "Ant Group"]
+  iflytek:
+    name: 讯飞星火
+    region: CN
+    country: CN
+    openrouter_prefixes: ["iflytek"]
+    arena_orgs: ["iFlytek", "iFLYTEK"]
+    epoch_orgs: ["iFlytek"]
+  sensetime:
+    name: 商汤日日新
+    region: CN
+    country: CN
+    openrouter_prefixes: ["sensetime"]
+    arena_orgs: ["SenseTime"]
+    epoch_orgs: ["SenseTime"]
+  lingyi:
+    name: 零一万物 01.AI
+    region: CN
+    country: CN
+    openrouter_prefixes: ["01-ai"]
+    arena_orgs: ["01.AI", "01-ai", "zeroone-ai"]
+    epoch_orgs: ["01.AI"]
+  kwaipilot:
+    name: 快手 KwaiKAT
+    region: CN
+    country: CN
+    openrouter_prefixes: ["kwaipilot", "kwai"]
+    arena_orgs: ["Kuaishou", "Kwai"]
+    epoch_orgs: ["Kuaishou"]

@@ -1,0 +1,159 @@
+{
+  "generated_at": "2027-01-01T15:55:42.852067+00:00",
+  "models_total": 382,
+  "vendors_total": 32,
+  "cn_vendors_total": 14,
+  "vendors_covered": [
+    "amazon",
+    "anthropic",
+    "baidu",
+    "bytedance",
+    "cohere",
+    "deepseek",
+    "google",
+    "ibm",
+    "inclusionai",
+    "kwaipilot",
+    "lingyi",
+    "liquid",
+    "meituan",
+    "meta",
+    "microsoft",
+    "minimax",
+    "mistral",
+    "moonshot",
+    "nvidia",
+    "openai",
+    "perplexity",
+    "qwen",
+    "reflection",
+    "reka",
+    "stepfun",
+    "subquadratic",
+    "tencent",
+    "thinkingmachines",
+    "upstage",
+    "xai",
+    "xiaomi",
+    "zhipu"
+  ],
+  "cn_vendors_covered": [
+    "baidu",
+    "bytedance",
+    "deepseek",
+    "inclusionai",
+    "kwaipilot",
+    "lingyi",
+    "meituan",
+    "minimax",
+    "moonshot",
+    "qwen",
+    "stepfun",
+    "tencent",
+    "xiaomi",
+    "zhipu"
+  ],
+  "coverage": {
+    "openrouter_aa_top50": {
+      "matched": 46,
+      "total": 46
+    },
+    "lmarena_text_top50": {
+      "matched": 50,
+      "total": 50
+    },
+    "epoch_eci_top50": {
+      "matched": 50,
+      "total": 50
+    }
+  },
+  "unmapped_count": 117,
+  "eci_frontier_lag": {
+    "cn_model": "Kimi K3.1 Pro",
+    "cn_eci": 161.21,
+    "global_model": "GPT-Ada",
+    "global_eci": 177.67,
+    "ref_date": "2026-12-21",
+    "estimated_match_date": "2026-03-09",
+    "matched_prev_model": "GPT-5.4 Pro",
+    "matched_prev_date": "2026-03-05",
+    "matched_prev_eci": 161.02,
+    "first_surpassed_model": "GPT-5.5 Pro",
+    "first_surpassed_date": "2026-04-23",
+    "first_surpassed_eci": 163.14,
+    "months_lag": 9.4
+  },
+  "sources": {
+    "openrouter": {
+      "status": "ok",
+      "count": 483,
+      "fetched_at": "2027-01-01T15:55:53.377911+00:00",
+      "source_url": "https://openrouter.ai/models",
+      "dataset_url": null,
+      "reason": null,
+      "note": null,
+      "slice_dates": null,
+      "bench_dates": null
+    },
+    "lmarena": {
+      "status": "ok",
+      "count": 5276,
+      "fetched_at": "2027-01-01T15:55:54.718753+00:00",
+      "source_url": "https://lmarena.ai/",
+      "dataset_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "reason": null,
+      "note": null,
+      "slice_dates": {
+        "arena_text": "2026-12-28",
+        "arena_text_sc": "2026-12-28",
+        "arena_chinese": "2026-12-28",
+        "arena_coding": "2026-12-28",
+        "arena_math": "2026-12-28",
+        "arena_long_query": "2026-12-28",
+        "arena_hard_prompts": "2026-12-28",
+        "arena_writing": "2026-12-28",
+        "arena_business_finance": "2026-12-28",
+        "arena_legal_gov": "2026-12-28",
+        "arena_factuality": "2026-12-28",
+        "arena_webdev": "2026-12-29",
+        "arena_vision": "2026-12-28",
+        "arena_vision_ocr": "2026-12-28",
+        "arena_vision_diagram": "2026-12-28",
+        "arena_document": "2026-12-28",
+        "arena_agent": "2026-12-28",
+        "arena_search": "2026-11-19"
+      },
+      "bench_dates": null
+    },
+    "epoch": {
+      "status": "ok",
+      "count": 1160,
+      "fetched_at": "2027-01-01T15:57:49.223003+00:00",
+      "source_url": "https://epoch.ai/benchmarks/use-this-data",
+      "dataset_url": null,
+      "reason": null,
+      "note": null,
+      "slice_dates": null,
+      "bench_dates": {
+        "epoch_eci": "2026-12-21",
+        "gpqa_diamond": "2026-12-22",
+        "swe_bench_verified": "2026-06-16",
+        "frontiermath": "2026-12-21",
+        "hle": "2026-10-07",
+        "simpleqa_verified": "2026-12-22",
+        "terminal_bench": "2026-04-23"
+      }
+    },
+    "aa": {
+      "status": "ok",
+      "count": 839,
+      "fetched_at": "2027-01-01T15:57:57.293934+00:00",
+      "source_url": "https://artificialanalysis.ai/",
+      "dataset_url": null,
+      "reason": null,
+      "note": "Intelligence Index v5.1",
+      "slice_dates": null,
+      "bench_dates": null
+    }
+  }
+}

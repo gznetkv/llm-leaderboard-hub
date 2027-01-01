@@ -1,0 +1,938 @@
+[
+  {
+    "source": "openrouter",
+    "raw_name": "river/river-1-base",
+    "org": "river",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-6.2-cyber",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "nex-agi/nex-ic",
+    "org": "nex-agi",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/lyria-4",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "juice/juice-1",
+    "org": "juice",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "scaledown/toolcall-fast",
+    "org": "scaledown",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "inclusionai/lingsante-3.1-air-vl",
+    "org": "inclusionai",
+    "suggested_vendor": "inclusionai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "upstage/solar-pro-4-contributor",
+    "org": "upstage",
+    "suggested_vendor": "upstage",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "xiaomi/mimo-v2.6-flash-mopd",
+    "org": "xiaomi",
+    "suggested_vendor": "xiaomi",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "radixark/daisyrose-27b",
+    "org": "radixark",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "mistralai/pixtral-large-2502",
+    "org": "mistralai",
+    "suggested_vendor": "mistral",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "baidu/ernie-light-dt-1.0-intl",
+    "org": "baidu",
+    "suggested_vendor": "baidu",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "anthropic/claude-mythos-5.2",
+    "org": "anthropic",
+    "suggested_vendor": "anthropic",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/gemini-omni-1.2-flash",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "kt/midm-k-3.0-pro",
+    "org": "kt",
+    "suggested_vendor": "kt",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/gemini-omni-1.1-flash",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "ricursiveai/ripple-65b-preview",
+    "org": "ricursiveai",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "motif-technologies/motif-3",
+    "org": "motif-technologies",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "z-ai/glm-5.3-flashx-legal",
+    "org": "z-ai",
+    "suggested_vendor": "zhipu",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-5.6-cyber",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "anthropic/claude-mythos-5",
+    "org": "anthropic",
+    "suggested_vendor": "anthropic",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "anthropic/claude-mythos-5.1",
+    "org": "anthropic",
+    "suggested_vendor": "anthropic",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "particle-ai/particle-1",
+    "org": "particle-ai",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "elorian/glimpse",
+    "org": "elorian",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "prism-ml/ternary-bonsai-2-9b",
+    "org": "prism-ml",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "liquid/lfm-2.5-24b-a2b",
+    "org": "liquid",
+    "suggested_vendor": "liquid",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "scaledown/summarize",
+    "org": "scaledown",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "scaledown/extract",
+    "org": "scaledown",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "perceptron/perceptron-mk1.5",
+    "org": "perceptron",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "fireworks/ember-1",
+    "org": "fireworks",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "z-ai/glm-5.3-prime",
+    "org": "z-ai",
+    "suggested_vendor": "zhipu",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "qwen/qwen3.8-max-prime",
+    "org": "qwen",
+    "suggested_vendor": "qwen",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "aion-labs/aion-3.5-mini",
+    "org": "aion-labs",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "aion-labs/aion-3.5",
+    "org": "aion-labs",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "xiaomi/mimo-v2.6-pro-ultraspeed",
+    "org": "xiaomi",
+    "suggested_vendor": "xiaomi",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "qwen/qwen3.8-omni-flash",
+    "org": "qwen",
+    "suggested_vendor": "qwen",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "prism-ml/ternary-bonsai-2-27b",
+    "org": "prism-ml",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "z-ai/glm-5.3-flashx",
+    "org": "z-ai",
+    "suggested_vendor": "zhipu",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "inference-net/schematron-v2-turbo",
+    "org": "inference-net",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "inference-net/schematron-v2-small",
+    "org": "inference-net",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "sakana/fugu-ultra-v2",
+    "org": "sakana",
+    "suggested_vendor": "sakana",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "sakana/fugu-max",
+    "org": "sakana",
+    "suggested_vendor": "sakana",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "deepseek/deepseek-v4-flash-vision-exp",
+    "org": "deepseek",
+    "suggested_vendor": "deepseek",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "tencent/hy-mt2-1.8b",
+    "org": "tencent",
+    "suggested_vendor": "tencent",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "tencent/hy-mt2-30b-a3b",
+    "org": "tencent",
+    "suggested_vendor": "tencent",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "tencent/hy-mt2-7b",
+    "org": "tencent",
+    "suggested_vendor": "tencent",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "bytedance-seed/seed-2-1-turbo",
+    "org": "bytedance-seed",
+    "suggested_vendor": "bytedance",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "sakana/sakana-namazu",
+    "org": "sakana",
+    "suggested_vendor": "sakana",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "aion-labs/aion-3.0-mini",
+    "org": "aion-labs",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "aion-labs/aion-3.0",
+    "org": "aion-labs",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "sakana/fugu-ultra",
+    "org": "sakana",
+    "suggested_vendor": "sakana",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/gemini-3.1-flash-image",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/gemini-3-pro-image",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "perceptron/perceptron-mk1",
+    "org": "perceptron",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-chat-latest",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "qwen/qwen3.5-plus-20260420",
+    "org": "qwen",
+    "suggested_vendor": "qwen",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-5.4-image-2",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "z-ai/glm-5v-turbo",
+    "org": "z-ai",
+    "suggested_vendor": "zhipu",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "x-ai/grok-4.20-multi-agent",
+    "org": "x-ai",
+    "suggested_vendor": "xai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/lyria-3-pro-preview",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/lyria-3-clip-preview",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "rekaai/reka-edge",
+    "org": "rekaai",
+    "suggested_vendor": "reka",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "bytedance-seed/seed-2.0-lite",
+    "org": "bytedance-seed",
+    "suggested_vendor": "bytedance",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "bytedance-seed/seed-2.0-mini",
+    "org": "bytedance-seed",
+    "suggested_vendor": "bytedance",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "qwen/qwen3.5-flash-02-23",
+    "org": "qwen",
+    "suggested_vendor": "qwen",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "aion-labs/aion-2.0",
+    "org": "aion-labs",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "qwen/qwen3.5-plus-02-15",
+    "org": "qwen",
+    "suggested_vendor": "qwen",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "writer/palmyra-x5",
+    "org": "writer",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-audio",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-audio-mini",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "relace/relace-search",
+    "org": "relace",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "amazon/nova-2-lite-v1",
+    "org": "amazon",
+    "suggested_vendor": "amazon",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "perplexity/sonar-pro-search",
+    "org": "perplexity",
+    "suggested_vendor": "perplexity",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "mistralai/voxtral-small-24b-2507",
+    "org": "mistralai",
+    "suggested_vendor": "mistral",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-oss-safeguard-20b",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/gemini-2.5-flash-image",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "thedrummer/cydonia-24b-v4.1",
+    "org": "thedrummer",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "relace/relace-apply-3",
+    "org": "relace",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "qwen/qwen3-coder-flash",
+    "org": "qwen",
+    "suggested_vendor": "qwen",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "deepseek/deepseek-chat-v3.1",
+    "org": "deepseek",
+    "suggested_vendor": "deepseek",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "bytedance/ui-tars-1.5-7b",
+    "org": "bytedance",
+    "suggested_vendor": "bytedance",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+    "org": "cognitivecomputations",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "tngtech/deepseek-r1t2-chimera",
+    "org": "tngtech",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "morph/morph-v3-large",
+    "org": "morph",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "morph/morph-v3-fast",
+    "org": "morph",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "meta-llama/llama-guard-4-12b",
+    "org": "meta-llama",
+    "suggested_vendor": "meta",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-4.1-nano",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "deepseek/deepseek-chat-v3-0324",
+    "org": "deepseek",
+    "suggested_vendor": "deepseek",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "mistralai/mistral-small-3.1-24b-instruct",
+    "org": "mistralai",
+    "suggested_vendor": "mistral",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "thedrummer/skyfall-36b-v2",
+    "org": "thedrummer",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "perplexity/sonar-deep-research",
+    "org": "perplexity",
+    "suggested_vendor": "perplexity",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "aion-labs/aion-rp-llama-3.1-8b",
+    "org": "aion-labs",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "mistralai/mistral-small-24b-instruct-2501",
+    "org": "mistralai",
+    "suggested_vendor": "mistral",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "perplexity/sonar",
+    "org": "perplexity",
+    "suggested_vendor": "perplexity",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "cohere/command-r7b-12-2024",
+    "org": "cohere",
+    "suggested_vendor": "cohere",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "thedrummer/unslopnemo-12b",
+    "org": "thedrummer",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "meta-llama/llama-3.2-3b-instruct",
+    "org": "meta-llama",
+    "suggested_vendor": "meta",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "cohere/command-r-08-2024",
+    "org": "cohere",
+    "suggested_vendor": "cohere",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "cohere/command-r-plus-08-2024",
+    "org": "cohere",
+    "suggested_vendor": "cohere",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "sao10k/l3-lunaris-8b",
+    "org": "sao10k",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-4o-2024-08-06",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "meta-llama/llama-3.1-70b-instruct",
+    "org": "meta-llama",
+    "suggested_vendor": "meta",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-4o-mini-2024-07-18",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "google/gemma-2-27b-it",
+    "org": "google",
+    "suggested_vendor": "google",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "openai/gpt-4o-2024-05-13",
+    "org": "openai",
+    "suggested_vendor": "openai",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "gryphe/mythomax-l2-13b",
+    "org": "gryphe",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "typesafe/jev-router",
+    "org": "typesafe",
+    "suggested_vendor": null,
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
+    "raw_name": "nvidia/switchyard",
+    "org": "nvidia",
+    "suggested_vendor": "nvidia",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "North Mini Code",
+    "org": "Cohere",
+    "suggested_vendor": "cohere",
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "GPT-6.3 Astra (Persistent)",
+    "org": "OpenAI",
+    "suggested_vendor": "openai",
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "Beam 1.0",
+    "org": "Reflection",
+    "suggested_vendor": "reflection",
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "Grok 5 (High)",
+    "org": "SpaceX",
+    "suggested_vendor": null,
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "Ling 3.3 Flash",
+    "org": "InclusionAI",
+    "suggested_vendor": "inclusionai",
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "Grok 5 (Medium)",
+    "org": "SpaceX",
+    "suggested_vendor": null,
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "Grok 5 (Max)",
+    "org": "SpaceX",
+    "suggested_vendor": null,
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "Grok 5 (Low)",
+    "org": "SpaceX",
+    "suggested_vendor": null,
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  },
+  {
+    "source": "aa",
+    "raw_name": "Xing4.1-Flash",
+    "org": "China Telecom AI",
+    "suggested_vendor": null,
+    "sample_metric": "aa_intelligence",
+    "sample_rank": null
+  }
+]

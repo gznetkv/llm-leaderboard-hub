@@ -1,0 +1,5187 @@
+{
+  "disclaimer": "仅基于公开榜单数据的参考建议，不代表任何公司或机构政策；涉及客户数据、税务档案或保密信息时，必须严格遵守所在机构的数据分级、跨境传输与合规要求，并在内部环境复测后再上线。",
+  "scenarios": [
+    {
+      "id": "tax_law_qa",
+      "name": "税法法规检索问答",
+      "icon": "scale",
+      "summary": "解读税收政策、法条衔接、优惠适用条件与跨境协定口径，要求中文准确、事实幻觉低、长法规条文不丢失。",
+      "tip": "生产落地时务必叠加 RAG（现行法规库 + 发文文号引用），模型本身知识截止时间滞后于新政策。",
+      "filter_mode": null,
+      "metrics": [
+        {
+          "key": "arena_chinese",
+          "zh": "中文提问",
+          "en": "Text · Chinese",
+          "src": "LMArena",
+          "short_note": "中文提问切片盲测 · 风格控制",
+          "label": "中文提问",
+          "weight": 28
+        },
+        {
+          "key": "aa_legal",
+          "zh": "法律",
+          "en": "Legal Index",
+          "src": "AA",
+          "short_note": "法条适用与合同审查 · 0–100",
+          "label": "法律",
+          "weight": 22
+        },
+        {
+          "key": "simpleqa_verified",
+          "zh": "冷门事实问答",
+          "en": "SimpleQA Verified",
+          "src": "Epoch",
+          "short_note": "短事实精确问答 · 测抗幻觉",
+          "label": "冷门事实问答",
+          "weight": 20
+        },
+        {
+          "key": "arena_factuality",
+          "zh": "事实性",
+          "en": "Text Factuality",
+          "src": "LMArena",
+          "short_note": "事实核查导向盲测 · 独立榜单",
+          "label": "事实性",
+          "weight": 15
+        },
+        {
+          "key": "context_length",
+          "zh": "上下文长度",
+          "en": "Context Length",
+          "src": "OpenRouter",
+          "short_note": "单次最大 token 容量上限",
+          "label": "上下文长度",
+          "weight": 15
+        }
+      ],
+      "picks": {
+        "global": {
+          "id": "gemini-4-carbon",
+          "display": "Gemini 4 Carbon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 88.0,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1590.3",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "63.0",
+              "norm": 89.3
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "77.7%",
+              "norm": 80.9
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1519.8",
+              "norm": 89.8
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        "cn": {
+          "id": "kimi-k3.1-pro",
+          "display": "Kimi K3.1 Pro",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.225,
+          "context_length": 1048576,
+          "score": 72.5,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1524.6",
+              "norm": 85.1
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "50.0",
+              "norm": 66.1
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "62.2%",
+              "norm": 62.8
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1478.9",
+              "norm": 72.3
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        "open": {
+          "id": "kimi-k3.1-pro",
+          "display": "Kimi K3.1 Pro",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.225,
+          "context_length": 1048576,
+          "score": 72.5,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1524.6",
+              "norm": 85.1
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "50.0",
+              "norm": 66.1
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "62.2%",
+              "norm": 62.8
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1478.9",
+              "norm": 72.3
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "gemini-4-carbon",
+          "display": "Gemini 4 Carbon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 88.0,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1590.3",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "63.0",
+              "norm": 89.3
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "77.7%",
+              "norm": 80.9
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1519.8",
+              "norm": 89.8
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.6",
+          "display": "Claude Opus 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 87.2,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1545.3",
+              "norm": 89.8
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "69.0",
+              "norm": 100.0
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "89.1%",
+              "norm": 94.3
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1476.0",
+              "norm": 71.1
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1000k",
+              "norm": 70.5
+            }
+          ]
+        },
+        {
+          "id": "claude-fable-5.2",
+          "display": "Claude Fable 5.2",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1000000,
+          "score": 87.2,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1544.4",
+              "norm": 89.6
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "65.0",
+              "norm": 92.9
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "94.0%",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1483.1",
+              "norm": 74.1
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1000k",
+              "norm": 70.5
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "display": "Gemini 4 Neon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 6.0,
+          "context_length": 1048576,
+          "score": 86.8,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1573.8",
+              "norm": 96.2
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "66.0",
+              "norm": 94.6
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "75.2%",
+              "norm": 78.0
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1508.7",
+              "norm": 85.1
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 86.6,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1568.1",
+              "norm": 95.0
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "60.0",
+              "norm": 83.9
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "76.4%",
+              "norm": 79.4
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1543.5",
+              "norm": 100.0
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1050k",
+              "norm": 71.5
+            }
+          ]
+        },
+        {
+          "id": "gemini-helium",
+          "display": "Gemini Helium",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 3.0,
+          "context_length": 1048576,
+          "score": 83.1,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1551.7",
+              "norm": 91.2
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "63.0",
+              "norm": 89.3
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "72.7%",
+              "norm": 75.1
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1499.8",
+              "norm": 81.3
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.5",
+          "display": "Claude Opus 5.5",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 82.3,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1566.9",
+              "norm": 94.7
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "59.0",
+              "norm": 82.1
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "72.2%",
+              "norm": 74.5
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1500.3",
+              "norm": 81.5
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1000k",
+              "norm": 70.5
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-argon",
+          "display": "Gemini 4 Argon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 81.8,
+          "coverage": 78,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1588.3",
+              "norm": 99.5
+            },
+            {
+              "key": "simpleqa_verified",
+              "zh": "冷门事实问答",
+              "en": "SimpleQA Verified",
+              "src": "Epoch",
+              "short_note": "短事实精确问答 · 测抗幻觉",
+              "label": "冷门事实问答",
+              "display": "76.0%",
+              "norm": 78.9
+            },
+            {
+              "key": "arena_factuality",
+              "zh": "事实性",
+              "en": "Text Factuality",
+              "src": "LMArena",
+              "short_note": "事实核查导向盲测 · 独立榜单",
+              "label": "事实性",
+              "display": "1491.4",
+              "norm": 77.7
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contract_review",
+      "name": "合同 / 长文档审阅",
+      "icon": "file-text",
+      "summary": "逐条审查并购协议、转让定价报告、租赁/服务合同中的税务条款风险与前后矛盾。",
+      "tip": "超过 100 页的合同时，优先选实际长上下文检索稳定（而非只标 1M 参数）且输入单价低的模型。",
+      "filter_mode": null,
+      "metrics": [
+        {
+          "key": "arena_document",
+          "zh": "长文档",
+          "en": "Document",
+          "src": "LMArena",
+          "short_note": "PDF与长文档问答 · 独立文档榜",
+          "label": "长文档",
+          "weight": 30
+        },
+        {
+          "key": "aa_legal",
+          "zh": "法律",
+          "en": "Legal Index",
+          "src": "AA",
+          "short_note": "法条适用与合同审查 · 0–100",
+          "label": "法律",
+          "weight": 25
+        },
+        {
+          "key": "arena_long_query",
+          "zh": "长提问",
+          "en": "Text · Longer Query",
+          "src": "LMArena",
+          "short_note": "长复杂提示词切片 · 风格控制",
+          "label": "长提问",
+          "weight": 20
+        },
+        {
+          "key": "aa_intelligence",
+          "zh": "综合智能",
+          "en": "Intelligence Index",
+          "src": "AA",
+          "short_note": "4大支柱综合客观实测 · 0–100",
+          "label": "综合智能",
+          "weight": 15
+        },
+        {
+          "key": "context_length",
+          "zh": "上下文长度",
+          "en": "Context Length",
+          "src": "OpenRouter",
+          "short_note": "单次最大 token 容量上限",
+          "label": "上下文长度",
+          "weight": 10
+        }
+      ],
+      "picks": {
+        "global": {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 92.0,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1578.5",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "60.0",
+              "norm": 83.9
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1551.3",
+              "norm": 99.2
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "61.0",
+              "norm": 93.2
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1050k",
+              "norm": 71.5
+            }
+          ]
+        },
+        "cn": {
+          "id": "qwen3.8-max-0902",
+          "display": "Qwen3.8 Max",
+          "vendor": "qwen",
+          "vendor_name": "阿里通义 Qwen",
+          "region": "CN",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 3.0,
+          "context_length": 1000000,
+          "score": 74.0,
+          "coverage": 30,
+          "evidence": [
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1498.6",
+              "norm": 88.9
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1000k",
+              "norm": 70.5
+            }
+          ]
+        },
+        "open": {
+          "id": "glm-5.3",
+          "display": "GLM 5.3",
+          "vendor": "zhipu",
+          "vendor_name": "智谱 GLM",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.4466,
+          "context_length": 1048576,
+          "score": 73.2,
+          "coverage": 30,
+          "evidence": [
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1489.1",
+              "norm": 87.0
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 92.0,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1578.5",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "60.0",
+              "norm": 83.9
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1551.3",
+              "norm": 99.2
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "61.0",
+              "norm": 93.2
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1050k",
+              "norm": 71.5
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.6",
+          "display": "Claude Opus 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 89.0,
+          "coverage": 70,
+          "evidence": [
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "69.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1508.8",
+              "norm": 90.9
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "65.0",
+              "norm": 100.0
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1000k",
+              "norm": 70.5
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "display": "Gemini 4 Neon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 6.0,
+          "context_length": 1048576,
+          "score": 86.7,
+          "coverage": 70,
+          "evidence": [
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "66.0",
+              "norm": 94.6
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1536.3",
+              "norm": 96.3
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "59.0",
+              "norm": 89.8
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-carbon",
+          "display": "Gemini 4 Carbon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 84.5,
+          "coverage": 70,
+          "evidence": [
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "63.0",
+              "norm": 89.3
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1555.4",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "55.0",
+              "norm": 83.1
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        {
+          "id": "claude-sonnet-5.6",
+          "display": "Claude Sonnet 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 4.0,
+          "context_length": 1000000,
+          "score": 84.0,
+          "coverage": 70,
+          "evidence": [
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "64.0",
+              "norm": 91.1
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1512.2",
+              "norm": 91.5
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "59.0",
+              "norm": 89.8
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1000k",
+              "norm": 70.5
+            }
+          ]
+        },
+        {
+          "id": "gemini-helium",
+          "display": "Gemini Helium",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 3.0,
+          "context_length": 1048576,
+          "score": 82.0,
+          "coverage": 70,
+          "evidence": [
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "63.0",
+              "norm": 89.3
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1509.3",
+              "norm": 91.0
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "55.0",
+              "norm": 83.1
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.5",
+          "display": "Claude Opus 5.5",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 80.0,
+          "coverage": 70,
+          "evidence": [
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "59.0",
+              "norm": 82.1
+            },
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1520.1",
+              "norm": 93.1
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "55.0",
+              "norm": 83.1
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1000k",
+              "norm": 70.5
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-argon",
+          "display": "Gemini 4 Argon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 80.0,
+          "coverage": 30,
+          "evidence": [
+            {
+              "key": "arena_long_query",
+              "zh": "长提问",
+              "en": "Text · Longer Query",
+              "src": "LMArena",
+              "short_note": "长复杂提示词切片 · 风格控制",
+              "label": "长提问",
+              "display": "1546.8",
+              "norm": 98.3
+            },
+            {
+              "key": "context_length",
+              "zh": "上下文长度",
+              "en": "Context Length",
+              "src": "OpenRouter",
+              "short_note": "单次最大 token 容量上限",
+              "label": "上下文长度",
+              "display": "1048k",
+              "norm": 71.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax_memo_writing",
+      "name": "税务备忘录与报告撰写",
+      "icon": "pen",
+      "summary": "输出面向 CFO / 税务总监 / 管理层的书面意见、筹划方案、政策解读与汇报提纲。",
+      "tip": "务必看“风格控制”版本，避免选到只会堆砌标题/加粗、实质分析空洞的模型；终稿仍需专业复核。",
+      "filter_mode": null,
+      "metrics": [
+        {
+          "key": "arena_text_sc",
+          "zh": "文本·风格控制",
+          "en": "Text · Style Control",
+          "src": "LMArena",
+          "short_note": "盲投剥离长文加粗水分 · 更客观",
+          "label": "文本·风格控制",
+          "weight": 25
+        },
+        {
+          "key": "arena_chinese",
+          "zh": "中文提问",
+          "en": "Text · Chinese",
+          "src": "LMArena",
+          "short_note": "中文提问切片盲测 · 风格控制",
+          "label": "中文提问",
+          "weight": 25
+        },
+        {
+          "key": "aa_finance",
+          "zh": "财务会计",
+          "en": "Finance & Accounting Index",
+          "src": "AA",
+          "short_note": "财会准则与报表测算 · 0–100",
+          "label": "财务会计",
+          "weight": 20
+        },
+        {
+          "key": "aa_strategy",
+          "zh": "战略运营",
+          "en": "Strategy & Ops Index",
+          "src": "AA",
+          "short_note": "商业分析与管理咨询 · 0–100",
+          "label": "战略运营",
+          "weight": 15
+        },
+        {
+          "key": "arena_writing",
+          "zh": "创意写作",
+          "en": "Text · Creative Writing",
+          "src": "LMArena",
+          "short_note": "写作润色切片盲测 · 风格控制",
+          "label": "创意写作",
+          "weight": 15
+        }
+      ],
+      "picks": {
+        "global": {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 94.4,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1550.8",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1568.1",
+              "norm": 95.0
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "63.0",
+              "norm": 88.3
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "65.0",
+              "norm": 86.6
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1547.4",
+              "norm": 100.0
+            }
+          ]
+        },
+        "cn": {
+          "id": "qwen3.8-max-0902",
+          "display": "Qwen3.8 Max",
+          "vendor": "qwen",
+          "vendor_name": "阿里通义 Qwen",
+          "region": "CN",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 3.0,
+          "context_length": 1000000,
+          "score": 83.7,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1484.7",
+              "norm": 88.1
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1541.6",
+              "norm": 88.9
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1473.6",
+              "norm": 87.6
+            }
+          ]
+        },
+        "open": {
+          "id": "kimi-k3",
+          "display": "Kimi K3",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 4.119,
+          "context_length": 1048576,
+          "score": 83.5,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1487.6",
+              "norm": 88.6
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1541.2",
+              "norm": 88.8
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1465.0",
+              "norm": 86.2
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 94.4,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1550.8",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1568.1",
+              "norm": 95.0
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "63.0",
+              "norm": 88.3
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "65.0",
+              "norm": 86.6
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1547.4",
+              "norm": 100.0
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "display": "Gemini 4 Neon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 6.0,
+          "context_length": 1048576,
+          "score": 94.2,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1518.5",
+              "norm": 94.2
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1573.8",
+              "norm": 96.2
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "66.0",
+              "norm": 93.3
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "68.0",
+              "norm": 91.0
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1517.7",
+              "norm": 95.0
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.6",
+          "display": "Claude Opus 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 93.9,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1494.6",
+              "norm": 89.9
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1545.3",
+              "norm": 89.8
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "70.0",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "74.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1505.4",
+              "norm": 93.0
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-carbon",
+          "display": "Gemini 4 Carbon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 93.7,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1530.8",
+              "norm": 96.4
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1590.3",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "62.0",
+              "norm": 86.7
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "62.0",
+              "norm": 82.1
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1547.4",
+              "norm": 100.0
+            }
+          ]
+        },
+        {
+          "id": "claude-fable-5.2",
+          "display": "Claude Fable 5.2",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1000000,
+          "score": 92.4,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1503.8",
+              "norm": 91.5
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1544.4",
+              "norm": 89.6
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "65.0",
+              "norm": 91.7
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "71.0",
+              "norm": 95.5
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1524.2",
+              "norm": 96.1
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-argon",
+          "display": "Gemini 4 Argon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 92.0,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1523.3",
+              "norm": 95.0
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1588.3",
+              "norm": 99.5
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1526.1",
+              "norm": 96.4
+            }
+          ]
+        },
+        {
+          "id": "claude-sonnet-5.6",
+          "display": "Claude Sonnet 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 4.0,
+          "context_length": 1000000,
+          "score": 91.5,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1493.4",
+              "norm": 89.7
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1548.0",
+              "norm": 90.4
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "67.0",
+              "norm": 95.0
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "68.0",
+              "norm": 91.0
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1499.3",
+              "norm": 91.9
+            }
+          ]
+        },
+        {
+          "id": "gemini-helium",
+          "display": "Gemini Helium",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 3.0,
+          "context_length": 1048576,
+          "score": 90.5,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1496.2",
+              "norm": 90.2
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1551.7",
+              "norm": 91.2
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "64.0",
+              "norm": 90.0
+            },
+            {
+              "key": "aa_strategy",
+              "zh": "战略运营",
+              "en": "Strategy & Ops Index",
+              "src": "AA",
+              "short_note": "商业分析与管理咨询 · 0–100",
+              "label": "战略运营",
+              "display": "66.0",
+              "norm": 88.1
+            },
+            {
+              "key": "arena_writing",
+              "zh": "创意写作",
+              "en": "Text · Creative Writing",
+              "src": "LMArena",
+              "short_note": "写作润色切片盲测 · 风格控制",
+              "label": "创意写作",
+              "display": "1503.9",
+              "norm": 92.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excel_modeling",
+      "name": "Excel / 数据计算与建模",
+      "icon": "calculator",
+      "summary": "编写复杂公式、Python/VBA 数据清洗脚本、税务测算表、敏感性分析与财报勾稽检查。",
+      "tip": "严禁让大模型“口算”大表汇总！正确做法是让模型生成 Python/Excel 公式并执行验证。",
+      "filter_mode": null,
+      "metrics": [
+        {
+          "key": "aa_finance",
+          "zh": "财务会计",
+          "en": "Finance & Accounting Index",
+          "src": "AA",
+          "short_note": "财会准则与报表测算 · 0–100",
+          "label": "财务会计",
+          "weight": 25
+        },
+        {
+          "key": "aa_coding_agent",
+          "zh": "编码智能体",
+          "en": "Coding Agent Index",
+          "src": "AA",
+          "short_note": "代码生成与终端Agent · 0–100",
+          "label": "编码智能体",
+          "weight": 25
+        },
+        {
+          "key": "arena_math",
+          "zh": "数学",
+          "en": "Text · Math",
+          "src": "LMArena",
+          "short_note": "文本竞技场数学切片 · 风格控制",
+          "label": "数学",
+          "weight": 20
+        },
+        {
+          "key": "arena_coding",
+          "zh": "编程",
+          "en": "Text · Coding",
+          "src": "LMArena",
+          "short_note": "文本竞技场编程切片 · 风格控制",
+          "label": "编程",
+          "weight": 20
+        },
+        {
+          "key": "epoch_eci",
+          "zh": "能力指数",
+          "en": "ECI (Capabilities Index)",
+          "src": "Epoch",
+          "short_note": "跨代基准拟合 · GPT-5锚定150",
+          "label": "能力指数",
+          "weight": 10
+        }
+      ],
+      "picks": {
+        "global": {
+          "id": "claude-opus-5.6",
+          "display": "Claude Opus 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 94.7,
+          "coverage": 80,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "70.0",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "60.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1534.6",
+              "norm": 91.1
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "176.46",
+              "norm": 98.9
+            }
+          ]
+        },
+        "cn": {
+          "id": "kimi-k3.1-pro",
+          "display": "Kimi K3.1 Pro",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.225,
+          "context_length": 1048576,
+          "score": 81.6,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "54.0",
+              "norm": 73.3
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "49.0",
+              "norm": 75.6
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1501.0",
+              "norm": 87.1
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1542.1",
+              "norm": 92.4
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "161.21",
+              "norm": 84.4
+            }
+          ]
+        },
+        "open": {
+          "id": "kimi-k3.1-pro",
+          "display": "Kimi K3.1 Pro",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.225,
+          "context_length": 1048576,
+          "score": 81.6,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "54.0",
+              "norm": 73.3
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "49.0",
+              "norm": 75.6
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1501.0",
+              "norm": 87.1
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1542.1",
+              "norm": 92.4
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "161.21",
+              "norm": 84.4
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "claude-opus-5.6",
+          "display": "Claude Opus 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 94.7,
+          "coverage": 80,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "70.0",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "60.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1534.6",
+              "norm": 91.1
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "176.46",
+              "norm": 98.9
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "display": "Gemini 4 Neon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 6.0,
+          "context_length": 1048576,
+          "score": 94.4,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "66.0",
+              "norm": 93.3
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "59.0",
+              "norm": 97.8
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1528.8",
+              "norm": 91.7
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1552.3",
+              "norm": 94.3
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "171.15",
+              "norm": 93.8
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 94.0,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "63.0",
+              "norm": 88.3
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "55.0",
+              "norm": 88.9
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1579.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1584.1",
+              "norm": 100.0
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "174.5",
+              "norm": 97.0
+            }
+          ]
+        },
+        {
+          "id": "claude-sonnet-5.6",
+          "display": "Claude Sonnet 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 4.0,
+          "context_length": 1000000,
+          "score": 93.2,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "67.0",
+              "norm": 95.0
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "57.0",
+              "norm": 93.3
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1539.3",
+              "norm": 93.4
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1532.9",
+              "norm": 90.7
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "169.65",
+              "norm": 92.4
+            }
+          ]
+        },
+        {
+          "id": "claude-fable-5.2",
+          "display": "Claude Fable 5.2",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1000000,
+          "score": 92.1,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "65.0",
+              "norm": 91.7
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "58.0",
+              "norm": 95.6
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1512.3",
+              "norm": 89.0
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1528.2",
+              "norm": 89.9
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "172.61",
+              "norm": 95.2
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-carbon",
+          "display": "Gemini 4 Carbon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 90.5,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "62.0",
+              "norm": 86.7
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "55.0",
+              "norm": 88.9
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1526.6",
+              "norm": 91.3
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1559.1",
+              "norm": 95.5
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "169.82",
+              "norm": 92.6
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.5",
+          "display": "Claude Opus 5.5",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 89.9,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "60.0",
+              "norm": 83.3
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "58.0",
+              "norm": 95.6
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1508.5",
+              "norm": 88.4
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1540.2",
+              "norm": 92.1
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "168.58",
+              "norm": 91.4
+            }
+          ]
+        },
+        {
+          "id": "gemini-helium",
+          "display": "Gemini Helium",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 3.0,
+          "context_length": 1048576,
+          "score": 87.1,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "64.0",
+              "norm": 90.0
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "50.0",
+              "norm": 77.8
+            },
+            {
+              "key": "arena_math",
+              "zh": "数学",
+              "en": "Text · Math",
+              "src": "LMArena",
+              "short_note": "文本竞技场数学切片 · 风格控制",
+              "label": "数学",
+              "display": "1506.2",
+              "norm": 88.0
+            },
+            {
+              "key": "arena_coding",
+              "zh": "编程",
+              "en": "Text · Coding",
+              "src": "LMArena",
+              "short_note": "文本竞技场编程切片 · 风格控制",
+              "label": "编程",
+              "display": "1545.3",
+              "norm": 93.0
+            },
+            {
+              "key": "epoch_eci",
+              "zh": "能力指数",
+              "en": "ECI (Capabilities Index)",
+              "src": "Epoch",
+              "short_note": "跨代基准拟合 · GPT-5锚定150",
+              "label": "能力指数",
+              "display": "167.0",
+              "norm": 89.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent_automation",
+      "name": "Agent 流程自动化",
+      "icon": "workflow",
+      "summary": "跨系统执行报税前核对、凭证比对、多步检索、调用工具与异常处理的长链任务。",
+      "tip": "Agent 场景失败成本高，高推理档位或旗舰模型通常比省钱更关键；对外提交动作须保留人工确认闸门。",
+      "filter_mode": null,
+      "metrics": [
+        {
+          "key": "arena_agent",
+          "zh": "智能体任务",
+          "en": "Agent",
+          "src": "LMArena",
+          "short_note": "多步工具执行成功率 · 0%–100%",
+          "label": "智能体任务",
+          "weight": 30
+        },
+        {
+          "key": "aa_coding_agent",
+          "zh": "编码智能体",
+          "en": "Coding Agent Index",
+          "src": "AA",
+          "short_note": "代码生成与终端Agent · 0–100",
+          "label": "编码智能体",
+          "weight": 25
+        },
+        {
+          "key": "terminal_bench",
+          "zh": "终端任务",
+          "en": "Terminal-Bench",
+          "src": "Epoch",
+          "short_note": "Linux命令行多步实操 · 0%–100%",
+          "label": "终端任务",
+          "weight": 20
+        },
+        {
+          "key": "swe_bench_verified",
+          "zh": "真实代码修复",
+          "en": "SWE-bench Verified",
+          "src": "Epoch",
+          "short_note": "真实仓库修Bug过单测 · 0%–100%",
+          "label": "真实代码修复",
+          "weight": 15
+        },
+        {
+          "key": "aa_intelligence",
+          "zh": "综合智能",
+          "en": "Intelligence Index",
+          "src": "AA",
+          "short_note": "4大支柱综合客观实测 · 0–100",
+          "label": "综合智能",
+          "weight": 10
+        }
+      ],
+      "picks": {
+        "global": {
+          "id": "claude-fable-5.2",
+          "display": "Claude Fable 5.2",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1000000,
+          "score": 92.4,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_agent",
+              "zh": "智能体任务",
+              "en": "Agent",
+              "src": "LMArena",
+              "short_note": "多步工具执行成功率 · 0%–100%",
+              "label": "智能体任务",
+              "display": "34.16%",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "58.0",
+              "norm": 95.6
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "62.0",
+              "norm": 94.9
+            }
+          ]
+        },
+        "cn": {
+          "id": "glm-5",
+          "display": "GLM 5",
+          "vendor": "zhipu",
+          "vendor_name": "智谱 GLM",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.93,
+          "context_length": 204800,
+          "score": 61.4,
+          "coverage": 35,
+          "evidence": [
+            {
+              "key": "terminal_bench",
+              "zh": "终端任务",
+              "en": "Terminal-Bench",
+              "src": "Epoch",
+              "short_note": "Linux命令行多步实操 · 0%–100%",
+              "label": "终端任务",
+              "display": "52.42%",
+              "norm": 60.3
+            },
+            {
+              "key": "swe_bench_verified",
+              "zh": "真实代码修复",
+              "en": "SWE-bench Verified",
+              "src": "Epoch",
+              "short_note": "真实仓库修Bug过单测 · 0%–100%",
+              "label": "真实代码修复",
+              "display": "72.08%",
+              "norm": 78.3
+            }
+          ]
+        },
+        "open": {
+          "id": "glm-5",
+          "display": "GLM 5",
+          "vendor": "zhipu",
+          "vendor_name": "智谱 GLM",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.93,
+          "context_length": 204800,
+          "score": 61.4,
+          "coverage": 35,
+          "evidence": [
+            {
+              "key": "terminal_bench",
+              "zh": "终端任务",
+              "en": "Terminal-Bench",
+              "src": "Epoch",
+              "short_note": "Linux命令行多步实操 · 0%–100%",
+              "label": "终端任务",
+              "display": "52.42%",
+              "norm": 60.3
+            },
+            {
+              "key": "swe_bench_verified",
+              "zh": "真实代码修复",
+              "en": "SWE-bench Verified",
+              "src": "Epoch",
+              "short_note": "真实仓库修Bug过单测 · 0%–100%",
+              "label": "真实代码修复",
+              "display": "72.08%",
+              "norm": 78.3
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "claude-fable-5.2",
+          "display": "Claude Fable 5.2",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1000000,
+          "score": 92.4,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_agent",
+              "zh": "智能体任务",
+              "en": "Agent",
+              "src": "LMArena",
+              "short_note": "多步工具执行成功率 · 0%–100%",
+              "label": "智能体任务",
+              "display": "34.16%",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "58.0",
+              "norm": 95.6
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "62.0",
+              "norm": 94.9
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.6",
+          "display": "Claude Opus 5.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 88.5,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_agent",
+              "zh": "智能体任务",
+              "en": "Agent",
+              "src": "LMArena",
+              "short_note": "多步工具执行成功率 · 0%–100%",
+              "label": "智能体任务",
+              "display": "28.05%",
+              "norm": 85.8
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "60.0",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "65.0",
+              "norm": 100.0
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-4.7",
+          "display": "Claude Opus 4.7",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 10.0,
+          "context_length": 1000000,
+          "score": 87.4,
+          "coverage": 35,
+          "evidence": [
+            {
+              "key": "terminal_bench",
+              "zh": "终端任务",
+              "en": "Terminal-Bench",
+              "src": "Epoch",
+              "short_note": "Linux命令行多步实操 · 0%–100%",
+              "label": "终端任务",
+              "display": "80.22%",
+              "norm": 94.5
+            },
+            {
+              "key": "swe_bench_verified",
+              "zh": "真实代码修复",
+              "en": "SWE-bench Verified",
+              "src": "Epoch",
+              "short_note": "真实仓库修Bug过单测 · 0%–100%",
+              "label": "真实代码修复",
+              "display": "83.47%",
+              "norm": 100.0
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 85.0,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_agent",
+              "zh": "智能体任务",
+              "en": "Agent",
+              "src": "LMArena",
+              "short_note": "多步工具执行成功率 · 0%–100%",
+              "label": "智能体任务",
+              "display": "29.54%",
+              "norm": 89.2
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "55.0",
+              "norm": 88.9
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "61.0",
+              "norm": 93.2
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.5",
+          "display": "Claude Opus 5.5",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 84.8,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_agent",
+              "zh": "智能体任务",
+              "en": "Agent",
+              "src": "LMArena",
+              "short_note": "多步工具执行成功率 · 0%–100%",
+              "label": "智能体任务",
+              "display": "28.41%",
+              "norm": 86.6
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "58.0",
+              "norm": 95.6
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "55.0",
+              "norm": 83.1
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-4.6",
+          "display": "Claude Opus 4.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 10.0,
+          "context_length": 1000000,
+          "score": 83.6,
+          "coverage": 35,
+          "evidence": [
+            {
+              "key": "terminal_bench",
+              "zh": "终端任务",
+              "en": "Terminal-Bench",
+              "src": "Epoch",
+              "short_note": "Linux命令行多步实操 · 0%–100%",
+              "label": "终端任务",
+              "display": "79.8%",
+              "norm": 94.0
+            },
+            {
+              "key": "swe_bench_verified",
+              "zh": "真实代码修复",
+              "en": "SWE-bench Verified",
+              "src": "Epoch",
+              "short_note": "真实仓库修Bug过单测 · 0%–100%",
+              "label": "真实代码修复",
+              "display": "78.72%",
+              "norm": 90.9
+            }
+          ]
+        },
+        {
+          "id": "gpt-5.4-0305",
+          "display": "gpt-5.4-0305",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": null,
+          "context_length": null,
+          "score": 83.5,
+          "coverage": 35,
+          "evidence": [
+            {
+              "key": "terminal_bench",
+              "zh": "终端任务",
+              "en": "Terminal-Bench",
+              "src": "Epoch",
+              "short_note": "Linux命令行多步实操 · 0%–100%",
+              "label": "终端任务",
+              "display": "81.8%",
+              "norm": 96.4
+            },
+            {
+              "key": "swe_bench_verified",
+              "zh": "真实代码修复",
+              "en": "SWE-bench Verified",
+              "src": "Epoch",
+              "short_note": "真实仓库修Bug过单测 · 0%–100%",
+              "label": "真实代码修复",
+              "display": "76.86%",
+              "norm": 87.4
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "display": "Gemini 4 Neon",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 6.0,
+          "context_length": 1048576,
+          "score": 81.8,
+          "coverage": 65,
+          "evidence": [
+            {
+              "key": "arena_agent",
+              "zh": "智能体任务",
+              "en": "Agent",
+              "src": "LMArena",
+              "short_note": "多步工具执行成功率 · 0%–100%",
+              "label": "智能体任务",
+              "display": "23.7%",
+              "norm": 75.7
+            },
+            {
+              "key": "aa_coding_agent",
+              "zh": "编码智能体",
+              "en": "Coding Agent Index",
+              "src": "AA",
+              "short_note": "代码生成与终端Agent · 0–100",
+              "label": "编码智能体",
+              "display": "59.0",
+              "norm": 97.8
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "59.0",
+              "norm": 89.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invoice_ocr",
+      "name": "票据 / 扫描件识别",
+      "icon": "scan",
+      "summary": "解析增值税发票、水单、完税凭证、扫描 PDF、表格截图与财报附注图表。",
+      "tip": "中文增值税发票抬头、税号、价税合计建议与专用 OCR 引擎做双通道校验，并对金额做勾稽规则检查。",
+      "filter_mode": null,
+      "metrics": [
+        {
+          "key": "arena_vision_ocr",
+          "zh": "文字识别",
+          "en": "Vision · OCR",
+          "src": "LMArena",
+          "short_note": "截图票据识字切片 · 视觉竞技场",
+          "label": "文字识别",
+          "weight": 35
+        },
+        {
+          "key": "arena_vision_diagram",
+          "zh": "图表理解",
+          "en": "Vision · Diagram",
+          "src": "LMArena",
+          "short_note": "流程图与财报图表切片 · 视觉榜",
+          "label": "图表理解",
+          "weight": 25
+        },
+        {
+          "key": "arena_vision",
+          "zh": "视觉总榜",
+          "en": "Vision · Overall",
+          "src": "LMArena",
+          "short_note": "看图理解问答盲测 · 独立视觉榜",
+          "label": "视觉总榜",
+          "weight": 25
+        },
+        {
+          "key": "arena_document",
+          "zh": "长文档",
+          "en": "Document",
+          "src": "LMArena",
+          "short_note": "PDF与长文档问答 · 独立文档榜",
+          "label": "长文档",
+          "weight": 15
+        }
+      ],
+      "picks": {
+        "global": {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 100.0,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1393.9",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1433.6",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1377.1",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1578.5",
+              "norm": 100.0
+            }
+          ]
+        },
+        "cn": {
+          "id": "deepseek-v4.1-flash-1214",
+          "display": "DeepSeek V4.1 Flash 1214",
+          "vendor": "deepseek",
+          "vendor_name": "DeepSeek 深度求索",
+          "region": "CN",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.2625,
+          "context_length": 1048576,
+          "score": 70.7,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1316.3",
+              "norm": 68.1
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1338.6",
+              "norm": 68.2
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1297.7",
+              "norm": 82.3
+            }
+          ]
+        },
+        "open": {
+          "id": "deepseek-v4.1-flash-1214",
+          "display": "DeepSeek V4.1 Flash 1214",
+          "vendor": "deepseek",
+          "vendor_name": "DeepSeek 深度求索",
+          "region": "CN",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.2625,
+          "context_length": 1048576,
+          "score": 70.7,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1316.3",
+              "norm": 68.1
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1338.6",
+              "norm": 68.2
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1297.7",
+              "norm": 82.3
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "gpt-6.3-astra",
+          "display": "GPT-6.3 Astra",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 16.0,
+          "context_length": 1050000,
+          "score": 100.0,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1393.9",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1433.6",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1377.1",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1578.5",
+              "norm": 100.0
+            }
+          ]
+        },
+        {
+          "id": "claude-fable-5",
+          "display": "Claude Fable 5",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 20.0,
+          "context_length": 1000000,
+          "score": 76.2,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1336.9",
+              "norm": 76.6
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1355.8",
+              "norm": 74.0
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1325.4",
+              "norm": 88.5
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1496.4",
+              "norm": 58.4
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5.5",
+          "display": "Claude Opus 5.5",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1000000,
+          "score": 75.6,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1330.6",
+              "norm": 74.0
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1350.0",
+              "norm": 72.0
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1320.8",
+              "norm": 87.5
+            }
+          ]
+        },
+        {
+          "id": "claude-fable-5.1",
+          "display": "Claude Fable 5.1",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 20.0,
+          "context_length": 1000000,
+          "score": 75.2,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1330.4",
+              "norm": 73.9
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1342.9",
+              "norm": 69.7
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1322.2",
+              "norm": 87.8
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1513.0",
+              "norm": 66.8
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5",
+          "display": "Claude Opus 5",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 10.0,
+          "context_length": 1000000,
+          "score": 74.3,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1325.7",
+              "norm": 72.0
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1346.3",
+              "norm": 70.8
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1317.7",
+              "norm": 86.8
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1508.6",
+              "norm": 64.6
+            }
+          ]
+        },
+        {
+          "id": "muse-wonder",
+          "display": "Muse Wonder",
+          "vendor": "meta",
+          "vendor_name": "Meta",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 8.0,
+          "context_length": 1048576,
+          "score": 74.1,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1325.6",
+              "norm": 71.9
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1343.0",
+              "norm": 69.7
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1320.1",
+              "norm": 87.3
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-4.6",
+          "display": "Claude Opus 4.6",
+          "vendor": "anthropic",
+          "vendor_name": "Anthropic",
+          "region": "Global",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 10.0,
+          "context_length": 1000000,
+          "score": 73.6,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1326.5",
+              "norm": 72.3
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1339.9",
+              "norm": 68.7
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1315.1",
+              "norm": 86.2
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1507.1",
+              "norm": 63.8
+            }
+          ]
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "display": "Gemini 3.8 Flash",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flash"
+          ],
+          "open_weights": false,
+          "price_blended": 3.3,
+          "context_length": 1048576,
+          "score": 73.6,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "arena_vision_ocr",
+              "zh": "文字识别",
+              "en": "Vision · OCR",
+              "src": "LMArena",
+              "short_note": "截图票据识字切片 · 视觉竞技场",
+              "label": "文字识别",
+              "display": "1332.3",
+              "norm": 74.7
+            },
+            {
+              "key": "arena_vision_diagram",
+              "zh": "图表理解",
+              "en": "Vision · Diagram",
+              "src": "LMArena",
+              "short_note": "流程图与财报图表切片 · 视觉榜",
+              "label": "图表理解",
+              "display": "1350.0",
+              "norm": 72.0
+            },
+            {
+              "key": "arena_vision",
+              "zh": "视觉总榜",
+              "en": "Vision · Overall",
+              "src": "LMArena",
+              "short_note": "看图理解问答盲测 · 独立视觉榜",
+              "label": "视觉总榜",
+              "display": "1318.5",
+              "norm": 87.0
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1482.4",
+              "norm": 51.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bulk_classification",
+      "name": "大批量低成本分类打标",
+      "icon": "layers",
+      "summary": "对海量进销项摘要、科目明细、合同清单、咨询工单进行批量初筛、分类与结构化抽取。",
+      "tip": "先用旗舰模型制定分类规则与少量黄金样本，再交 Flash 模型跑全量、抽检低置信度样本，成本可降 5–20 倍。",
+      "filter_mode": null,
+      "metrics": [
+        {
+          "key": "price_blended",
+          "zh": "混合单价",
+          "en": "Blended Price (3:1)",
+          "src": "OpenRouter",
+          "short_note": "3:1 输入输出加权价 · 越低越省",
+          "label": "混合单价",
+          "weight": 45
+        },
+        {
+          "key": "aa_intelligence",
+          "zh": "综合智能",
+          "en": "Intelligence Index",
+          "src": "AA",
+          "short_note": "4大支柱综合客观实测 · 0–100",
+          "label": "综合智能",
+          "weight": 25
+        },
+        {
+          "key": "arena_text_sc",
+          "zh": "文本·风格控制",
+          "en": "Text · Style Control",
+          "src": "LMArena",
+          "short_note": "盲投剥离长文加粗水分 · 更客观",
+          "label": "文本·风格控制",
+          "weight": 15
+        },
+        {
+          "key": "aa_finance",
+          "zh": "财务会计",
+          "en": "Finance & Accounting Index",
+          "src": "AA",
+          "short_note": "财会准则与报表测算 · 0–100",
+          "label": "财务会计",
+          "weight": 15
+        }
+      ],
+      "picks": {
+        "global": {
+          "id": "gemma-4-31b-it",
+          "display": "Gemma 4 31B",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.048,
+          "context_length": 262144,
+          "score": 82.5,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.048/M",
+              "norm": 93.3
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1452.2",
+              "norm": 71.0
+            }
+          ]
+        },
+        "cn": {
+          "id": "hy3-preview",
+          "display": "Hy3 preview",
+          "vendor": "tencent",
+          "vendor_name": "腾讯混元 Hunyuan",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.0998,
+          "context_length": null,
+          "score": 76.8,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.0998/M",
+              "norm": 84.9
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1456.5",
+              "norm": 72.2
+            }
+          ]
+        },
+        "open": {
+          "id": "gemma-4-31b-it",
+          "display": "Gemma 4 31B",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.048,
+          "context_length": 262144,
+          "score": 82.5,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.048/M",
+              "norm": 93.3
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1452.2",
+              "norm": 71.0
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "gemma-4-31b-it",
+          "display": "Gemma 4 31B",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.048,
+          "context_length": 262144,
+          "score": 82.5,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.048/M",
+              "norm": 93.3
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1452.2",
+              "norm": 71.0
+            }
+          ]
+        },
+        {
+          "id": "hy3-preview",
+          "display": "Hy3 preview",
+          "vendor": "tencent",
+          "vendor_name": "腾讯混元 Hunyuan",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.0998,
+          "context_length": null,
+          "score": 76.8,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.0998/M",
+              "norm": 84.9
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1456.5",
+              "norm": 72.2
+            }
+          ]
+        },
+        {
+          "id": "gemma-4-26b-a4b-it",
+          "display": "Gemma 4 26B A4B",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.0894,
+          "context_length": 262144,
+          "score": 76.5,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.0894/M",
+              "norm": 86.2
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1437.9",
+              "norm": 66.7
+            }
+          ]
+        },
+        {
+          "id": "deepseek-v4-flash-preview",
+          "display": "DeepSeek-V4-Flash Preview",
+          "vendor": "deepseek",
+          "vendor_name": "DeepSeek 深度求索",
+          "region": "CN",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.1125,
+          "context_length": 1048576,
+          "score": 74.6,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.113/M",
+              "norm": 83.4
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1439.0",
+              "norm": 67.1
+            }
+          ]
+        },
+        {
+          "id": "gemma-3-4b-it",
+          "display": "Gemma 3 4B",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.0425,
+          "context_length": 131072,
+          "score": 73.1,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.0425/M",
+              "norm": 94.6
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1303.3",
+              "norm": 27.1
+            }
+          ]
+        },
+        {
+          "id": "mimo-v2.5",
+          "display": "MiMo-V2.5",
+          "vendor": "xiaomi",
+          "vendor_name": "小米 MiMo",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.1375,
+          "context_length": null,
+          "score": 72.5,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.138/M",
+              "norm": 81.0
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1433.9",
+              "norm": 65.6
+            }
+          ]
+        },
+        {
+          "id": "gpt-oss-20b",
+          "display": "gpt-oss-20b",
+          "vendor": "openai",
+          "vendor_name": "OpenAI",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.055,
+          "context_length": 131072,
+          "score": 72.1,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.055/M",
+              "norm": 91.8
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1317.7",
+              "norm": 31.3
+            }
+          ]
+        },
+        {
+          "id": "mistral-5-nano",
+          "display": "Mistral 5 Nano",
+          "vendor": "mistral",
+          "vendor_name": "Mistral",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.0615,
+          "context_length": 1048576,
+          "score": 71.5,
+          "coverage": 100,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.0615/M",
+              "norm": 90.6
+            },
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "34.0",
+              "norm": 47.5
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1418.8",
+              "norm": 61.1
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "49.0",
+              "norm": 65.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sensitive_data",
+      "name": "客户数据敏感 / 私有化部署",
+      "icon": "shield",
+      "summary": "涉及未公开财报、薪酬个税、并购标的或受监管数据时，优先评估可本地/专有云部署的开源权重或国内合规云模型。",
+      "tip": "开源权重 ≠ 可以直接用。部署前需核对许可协议、推理算力成本、安全加固、脱敏策略与机构信息安全审批。",
+      "filter_mode": "cn_or_open",
+      "metrics": [
+        {
+          "key": "aa_intelligence",
+          "zh": "综合智能",
+          "en": "Intelligence Index",
+          "src": "AA",
+          "short_note": "4大支柱综合客观实测 · 0–100",
+          "label": "综合智能",
+          "weight": 25
+        },
+        {
+          "key": "aa_finance",
+          "zh": "财务会计",
+          "en": "Finance & Accounting Index",
+          "src": "AA",
+          "short_note": "财会准则与报表测算 · 0–100",
+          "label": "财务会计",
+          "weight": 20
+        },
+        {
+          "key": "aa_legal",
+          "zh": "法律",
+          "en": "Legal Index",
+          "src": "AA",
+          "short_note": "法条适用与合同审查 · 0–100",
+          "label": "法律",
+          "weight": 15
+        },
+        {
+          "key": "arena_chinese",
+          "zh": "中文提问",
+          "en": "Text · Chinese",
+          "src": "LMArena",
+          "short_note": "中文提问切片盲测 · 风格控制",
+          "label": "中文提问",
+          "weight": 25
+        },
+        {
+          "key": "arena_document",
+          "zh": "长文档",
+          "en": "Document",
+          "src": "LMArena",
+          "short_note": "PDF与长文档问答 · 独立文档榜",
+          "label": "长文档",
+          "weight": 15
+        }
+      ],
+      "picks": {
+        "global": null,
+        "cn": {
+          "id": "kimi-k3.1-pro",
+          "display": "Kimi K3.1 Pro",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.225,
+          "context_length": 1048576,
+          "score": 95.2,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "43.0",
+              "norm": 97.4
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "54.0",
+              "norm": 97.8
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "50.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1524.6",
+              "norm": 95.7
+            }
+          ]
+        },
+        "open": {
+          "id": "kimi-k3.1-pro",
+          "display": "Kimi K3.1 Pro",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.225,
+          "context_length": 1048576,
+          "score": 95.2,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "43.0",
+              "norm": 97.4
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "54.0",
+              "norm": 97.8
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "50.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1524.6",
+              "norm": 95.7
+            }
+          ]
+        }
+      },
+      "top_candidates": [
+        {
+          "id": "kimi-k3.1-pro",
+          "display": "Kimi K3.1 Pro",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.225,
+          "context_length": 1048576,
+          "score": 95.2,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "43.0",
+              "norm": 97.4
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "54.0",
+              "norm": 97.8
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "50.0",
+              "norm": 100.0
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1524.6",
+              "norm": 95.7
+            }
+          ]
+        },
+        {
+          "id": "minimax-m4",
+          "display": "MiniMax M4",
+          "vendor": "minimax",
+          "vendor_name": "MiniMax",
+          "region": "CN",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 1.375,
+          "context_length": 1048576,
+          "score": 92.6,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "43.0",
+              "norm": 97.4
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "53.0",
+              "norm": 95.6
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "46.0",
+              "norm": 89.2
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1521.6",
+              "norm": 94.9
+            }
+          ]
+        },
+        {
+          "id": "kimi-k3.2-flash",
+          "display": "Kimi K3.2 Flash",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flash"
+          ],
+          "open_weights": false,
+          "price_blended": 0.525,
+          "context_length": 1048576,
+          "score": 91.3,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "44.0",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "53.0",
+              "norm": 95.6
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "48.0",
+              "norm": 94.6
+            }
+          ]
+        },
+        {
+          "id": "kimi-k3",
+          "display": "Kimi K3",
+          "vendor": "moonshot",
+          "vendor_name": "月之暗面 Kimi",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 4.119,
+          "context_length": 1048576,
+          "score": 90.9,
+          "coverage": 40,
+          "evidence": [
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1541.2",
+              "norm": 99.9
+            },
+            {
+              "key": "arena_document",
+              "zh": "长文档",
+              "en": "Document",
+              "src": "LMArena",
+              "short_note": "PDF与长文档问答 · 独立文档榜",
+              "label": "长文档",
+              "display": "1471.0",
+              "norm": 100.0
+            }
+          ]
+        },
+        {
+          "id": "qwen4-max",
+          "display": "Qwen4 Max",
+          "vendor": "qwen",
+          "vendor_name": "阿里通义 Qwen",
+          "region": "CN",
+          "tier": [
+            "flagship"
+          ],
+          "open_weights": false,
+          "price_blended": 2.1375,
+          "context_length": 1000000,
+          "score": 88.8,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "39.0",
+              "norm": 86.8
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "55.0",
+              "norm": 100.0
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "50.0",
+              "norm": 100.0
+            }
+          ]
+        },
+        {
+          "id": "step-5-preview",
+          "display": "Step 5 Preview",
+          "vendor": "stepfun",
+          "vendor_name": "阶跃星辰 StepFun",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 1.425,
+          "context_length": 1048576,
+          "score": 86.9,
+          "coverage": 85,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "37.0",
+              "norm": 81.6
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "52.0",
+              "norm": 93.3
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "48.0",
+              "norm": 94.6
+            },
+            {
+              "key": "arena_chinese",
+              "zh": "中文提问",
+              "en": "Text · Chinese",
+              "src": "LMArena",
+              "short_note": "中文提问切片盲测 · 风格控制",
+              "label": "中文提问",
+              "display": "1500.1",
+              "norm": 89.4
+            }
+          ]
+        },
+        {
+          "id": "mistral-5-flash-preview",
+          "display": "Mistral 5 Flash Preview",
+          "vendor": "mistral",
+          "vendor_name": "Mistral",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.123,
+          "context_length": 1048576,
+          "score": 80.8,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "37.0",
+              "norm": 81.6
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "50.0",
+              "norm": 88.9
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "46.0",
+              "norm": 89.2
+            }
+          ]
+        },
+        {
+          "id": "glm-5.4",
+          "display": "GLM 5.4",
+          "vendor": "zhipu",
+          "vendor_name": "智谱 GLM",
+          "region": "CN",
+          "tier": [
+            "flagship",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 2.15,
+          "context_length": 1048576,
+          "score": 80.1,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "aa_intelligence",
+              "zh": "综合智能",
+              "en": "Intelligence Index",
+              "src": "AA",
+              "short_note": "4大支柱综合客观实测 · 0–100",
+              "label": "综合智能",
+              "display": "37.0",
+              "norm": 81.6
+            },
+            {
+              "key": "aa_finance",
+              "zh": "财务会计",
+              "en": "Finance & Accounting Index",
+              "src": "AA",
+              "short_note": "财会准则与报表测算 · 0–100",
+              "label": "财务会计",
+              "display": "50.0",
+              "norm": 88.9
+            },
+            {
+              "key": "aa_legal",
+              "zh": "法律",
+              "en": "Legal Index",
+              "src": "AA",
+              "short_note": "法条适用与合同审查 · 0–100",
+              "label": "法律",
+              "display": "45.0",
+              "norm": 86.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
