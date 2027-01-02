@@ -660,6 +660,20 @@ def _compute_scenarios(models_list: list[dict[str, Any]], scenarios_cfg: dict[st
             "open": pick_best(lambda x: x["open_weights"]),
         }
 
+        picks_by_region = {
+            "all": picks,
+            "CN": {
+                "flagship": pick_best(lambda x: x["region"] == "CN" and "flash" not in (x.get("tier") or [])),
+                "flash": pick_best(lambda x: x["region"] == "CN" and "flash" in (x.get("tier") or [])),
+                "open": pick_best(lambda x: x["region"] == "CN" and x["open_weights"]),
+            },
+            "Global": {
+                "flagship": None if filter_mode == "cn_or_open" else pick_best(lambda x: x["region"] == "Global" and "flash" not in (x.get("tier") or [])),
+                "flash": None if filter_mode == "cn_or_open" else pick_best(lambda x: x["region"] == "Global" and "flash" in (x.get("tier") or [])),
+                "open": pick_best(lambda x: x["region"] == "Global" and x["open_weights"]),
+            },
+        }
+
         results.append({
             "id": sc["id"],
             "name": sc["name"],
@@ -680,7 +694,8 @@ def _compute_scenarios(models_list: list[dict[str, Any]], scenarios_cfg: dict[st
                 for m in mdefs
             ],
             "picks": picks,
-            "top_candidates": scored[:8],
+            "picks_by_region": picks_by_region,
+            "top_candidates": scored[:24],
         })
 
     return {

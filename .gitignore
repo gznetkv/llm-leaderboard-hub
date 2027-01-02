@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 .env
+*.local.json
+*.local.yaml
 web/node_modules/
 web/dist/
 .DS_Store

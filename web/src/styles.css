@@ -2070,3 +2070,75 @@ a.hero-card:hover {
   color: var(--ink-secondary);
   line-height: 1.5;
 }
+
+
+/* === 场景页 Flash 卡片顶边与本地项目映射叠加卡 === */
+.pick-card.flash { border-top-color: var(--flash); }
+
+.tai-map-card {
+  background: var(--surface);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card), var(--highlight-top);
+  padding: 13px 16px;
+  margin-bottom: 14px;
+}
+.tai-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tai-map-head strong {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.tai-local-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-bright);
+  background: var(--accent-bg);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.tai-map-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 9px;
+}
+.tai-map-item {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+}
+.tai-map-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.tai-proj-name {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.tai-proj-fit {
+  font-size: 11.8px;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+.local-map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}

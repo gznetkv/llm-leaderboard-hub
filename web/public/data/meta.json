@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:53:42.713906+00:00",
+  "generated_at": "2027-01-02T15:56:13.194739+00:00",
   "models_total": 382,
   "vendors_total": 32,
   "cn_vendors_total": 14,
@@ -67,7 +67,7 @@
       "total": 50
     }
   },
-  "unmapped_count": 118,
+  "unmapped_count": 117,
   "eci_frontier_lag": {
     "cn_model": "Kimi K3.1 Pro",
     "cn_eci": 161.21,
@@ -86,23 +86,23 @@
   "sources": {
     "openrouter": {
       "status": "ok",
-      "count": 484,
-      "fetched_at": "2027-01-02T06:53:43.052817+00:00",
+      "count": 483,
+      "fetched_at": "2027-01-01T15:55:53.377911+00:00",
       "source_url": "https://openrouter.ai/models",
       "dataset_url": null,
       "reason": null,
-      "note": null,
+      "note": "离线模式：使用本地最新快照",
       "slice_dates": null,
       "bench_dates": null
     },
     "lmarena": {
       "status": "ok",
       "count": 5276,
-      "fetched_at": "2027-01-02T06:53:43.178349+00:00",
+      "fetched_at": "2027-01-01T15:55:54.718753+00:00",
       "source_url": "https://lmarena.ai/",
       "dataset_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "reason": null,
-      "note": null,
+      "note": "离线模式：使用本地最新快照",
       "slice_dates": {
         "arena_text": "2026-12-28",
         "arena_text_sc": "2026-12-28",
@@ -128,11 +128,11 @@
     "epoch": {
       "status": "ok",
       "count": 1160,
-      "fetched_at": "2027-01-02T06:53:46.104548+00:00",
+      "fetched_at": "2027-01-01T15:57:49.223003+00:00",
       "source_url": "https://epoch.ai/benchmarks/use-this-data",
       "dataset_url": null,
       "reason": null,
-      "note": null,
+      "note": "离线模式：使用本地最新快照",
       "slice_dates": null,
       "bench_dates": {
         "epoch_eci": "2026-12-21",
@@ -147,11 +147,11 @@
     "aa": {
       "status": "ok",
       "count": 839,
-      "fetched_at": "2027-01-02T06:53:46.858683+00:00",
+      "fetched_at": "2027-01-01T15:57:57.293934+00:00",
       "source_url": "https://artificialanalysis.ai/",
       "dataset_url": null,
       "reason": null,
-      "note": "Intelligence Index v5.1",
+      "note": "离线模式：使用本地最新快照",
       "slice_dates": null,
       "bench_dates": null
     }

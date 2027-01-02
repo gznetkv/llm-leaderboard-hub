@@ -1,4 +1,4 @@
-# 财税与咨询服务场景选型配置
+# 财税与咨询服务场景选型配置（公网通用脱敏版）
 # 每个场景在内部将所用指标按参与模型做 min-max 归一化后加权（权重之和=100），
 # 仅用于场景内推荐排序，绝不冒充"跨榜通用总分"。
 disclaimer: "仅基于公开榜单数据的参考建议，不代表任何公司或机构政策；涉及客户数据、税务档案或保密信息时，必须严格遵守所在机构的数据分级、跨境传输与合规要求，并在内部环境复测后再上线。"
@@ -28,10 +28,80 @@ scenarios:
     min_metrics: 2
     tip: 生产落地时务必叠加 RAG（现行法规库 + 发文文号引用），模型本身知识截止时间滞后于新政策。
 
+  - id: tp_doc_gen
+    name: 转让定价 / 长报告智能撰写
+    icon: book
+    summary: 起草转让定价同期资料、功能风险分析、经济可比性说明与研发加计等超长专业报告，要求财会/经济严谨且中文流畅。
+    metrics:
+      - key: arena_document
+        label: LMArena 长文档
+        weight: 25
+      - key: aa_finance
+        label: AA 财会指数
+        weight: 20
+      - key: aa_economics
+        label: AA 经济学指数
+        weight: 20
+      - key: arena_chinese
+        label: LMArena 中文盲测
+        weight: 20
+      - key: arena_writing
+        label: LMArena 创意写作
+        weight: 15
+    min_metrics: 2
+    tip: 建议拆分为“底稿结构化提取 → 章节分段生成 → 财务数据交叉校验”流水线，避免一次性生成超长报告出现数字漂移。
+
+  - id: tax_compliance_filing
+    name: 所得税 / 跨境合规申报复核
+    icon: check-square
+    summary: 辅助企业所得税、境外利得税与全球最低税（Pillar Two）规则校验、纳税调整核对与申报表逻辑复核。
+    metrics:
+      - key: aa_finance
+        label: AA 财会指数
+        weight: 30
+      - key: aa_legal
+        label: AA 法律指数
+        weight: 25
+      - key: aa_intelligence
+        label: AA 综合智能
+        weight: 20
+      - key: simpleqa_verified
+        label: Epoch SimpleQA 事实性
+        weight: 15
+      - key: arena_business_finance
+        label: LMArena 商业与财务
+        weight: 10
+    min_metrics: 2
+    tip: 申报逻辑与税率计算须以确定性规则引擎为准，大模型负责口径解读、异常项提示与底稿说明起草。
+
+  - id: data_cleansing_etl
+    name: 财税数据清洗与底稿标准化
+    icon: database
+    summary: 处理客户多格式 PBC 资料、异构账套映射、科目归类与清洗脚本生成，把非标准原始表转为标准计算底稿。
+    metrics:
+      - key: aa_coding_agent
+        label: AA 编码 Agent 指数
+        weight: 30
+      - key: aa_finance
+        label: AA 财会指数
+        weight: 25
+      - key: arena_coding
+        label: LMArena 编程
+        weight: 20
+      - key: aa_intelligence
+        label: AA 综合智能
+        weight: 15
+      - key: price_blended
+        label: 混合单价（对数）
+        weight: 10
+        transform: log_asc
+    min_metrics: 2
+    tip: 优先让模型输出可复用的 Python/SQL 清洗规则与断言检查，而非直接把整张大表塞给模型逐行改写。
+
   - id: contract_review
     name: 合同 / 长文档审阅
     icon: file-text
-    summary: 逐条审查并购协议、转让定价报告、租赁/服务合同中的税务条款风险与前后矛盾。
+    summary: 逐条审查并购协议、跨境服务合同、租赁/授权条款中的税务风险点、履约义务与前后矛盾。
     metrics:
       - key: arena_document
         label: LMArena 长文档
@@ -53,9 +123,9 @@ scenarios:
     tip: 超过 100 页的合同时，优先选实际长上下文检索稳定（而非只标 1M 参数）且输入单价低的模型。
 
   - id: tax_memo_writing
-    name: 税务备忘录与报告撰写
+    name: 税务备忘录与客户报告撰写
     icon: pen
-    summary: 输出面向 CFO / 税务总监 / 管理层的书面意见、筹划方案、政策解读与汇报提纲。
+    summary: 输出面向 CFO / 税务总监 / 管理层的书面意见、筹划方案、政策解读、客户沟通邮件与汇报提纲。
     metrics:
       - key: arena_text_sc
         label: LMArena 文本（风格控制）
@@ -76,9 +146,9 @@ scenarios:
     tip: 务必看“风格控制”版本，避免选到只会堆砌标题/加粗、实质分析空洞的模型；终稿仍需专业复核。
 
   - id: excel_modeling
-    name: Excel / 数据计算与建模
+    name: Excel / 财税测算与建模
     icon: calculator
-    summary: 编写复杂公式、Python/VBA 数据清洗脚本、税务测算表、敏感性分析与财报勾稽检查。
+    summary: 编写复杂公式、Python/VBA 测算脚本、税负敏感性分析、薪酬个税核算与财报勾稽检查。
     metrics:
       - key: aa_finance
         label: AA 财会指数
@@ -99,9 +169,9 @@ scenarios:
     tip: 严禁让大模型“口算”大表汇总！正确做法是让模型生成 Python/Excel 公式并执行验证。
 
   - id: agent_automation
-    name: Agent 流程自动化
+    name: 多步 Agent 工作流协同
     icon: workflow
-    summary: 跨系统执行报税前核对、凭证比对、多步检索、调用工具与异常处理的长链任务。
+    summary: 跨系统执行文档检索、工具调用（MCP/API）、RPA 协同、多步核对与异常处理的长链自动化任务。
     metrics:
       - key: arena_agent
         label: LMArena Agent
@@ -122,9 +192,9 @@ scenarios:
     tip: Agent 场景失败成本高，高推理档位或旗舰模型通常比省钱更关键；对外提交动作须保留人工确认闸门。
 
   - id: invoice_ocr
-    name: 票据 / 扫描件识别
+    name: 票据 / 扫描件与函件识别
     icon: scan
-    summary: 解析增值税发票、水单、完税凭证、扫描 PDF、表格截图与财报附注图表。
+    summary: 解析增值税发票、税局来函、水单、完税凭证、扫描 PDF、表格截图与财报附注图表并提取结构化字段。
     metrics:
       - key: arena_vision_ocr
         label: LMArena 视觉 OCR
@@ -142,10 +212,33 @@ scenarios:
     require_any: ["arena_vision_ocr", "arena_vision"]
     tip: 中文增值税发票抬头、税号、价税合计建议与专用 OCR 引擎做双通道校验，并对金额做勾稽规则检查。
 
+  - id: risk_compliance_audit
+    name: 风控 / 反洗钱与合规审查
+    icon: alert
+    summary: 辅助客户尽职调查、反洗钱（AML）风险筛查、内部风控流程复核与监管问询留痕检查，要求极低幻觉与严谨推理。
+    metrics:
+      - key: aa_legal
+        label: AA 法律指数
+        weight: 30
+      - key: simpleqa_verified
+        label: Epoch SimpleQA 事实性
+        weight: 25
+      - key: arena_factuality
+        label: LMArena 事实性
+        weight: 20
+      - key: arena_legal_gov
+        label: LMArena 法律与政务
+        weight: 15
+      - key: aa_intelligence
+        label: AA 综合智能
+        weight: 10
+    min_metrics: 2
+    tip: 风控与合规场景必须保留逐条引用原文的证据链，禁止模型做无依据的主观放行判断。
+
   - id: bulk_classification
     name: 大批量低成本分类打标
     icon: layers
-    summary: 对海量进销项摘要、科目明细、合同清单、咨询工单进行批量初筛、分类与结构化抽取。
+    summary: 对海量进销项摘要、科目明细、文档归档清单、客户工单进行批量初筛、分类与结构化抽取。
     metrics:
       - key: price_blended
         label: 混合单价（越低越优，对数）
