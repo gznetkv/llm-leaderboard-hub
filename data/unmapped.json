@@ -273,6 +273,14 @@
   },
   {
     "source": "openrouter",
+    "raw_name": "upstage/solar-mini4",
+    "org": "upstage",
+    "suggested_vendor": "upstage",
+    "sample_metric": "openrouter_catalog",
+    "sample_rank": null
+  },
+  {
+    "source": "openrouter",
     "raw_name": "xiaomi/mimo-v2.6-pro-ultraspeed",
     "org": "xiaomi",
     "suggested_vendor": "xiaomi",

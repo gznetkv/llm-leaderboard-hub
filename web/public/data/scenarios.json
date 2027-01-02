@@ -4165,8 +4165,8 @@
       ],
       "picks": {
         "global": {
-          "id": "gemma-4-31b-it",
-          "display": "Gemma 4 31B",
+          "id": "gemma-4-26b-a4b-it",
+          "display": "Gemma 4 26B A4B",
           "vendor": "google",
           "vendor_name": "Google DeepMind",
           "region": "Global",
@@ -4175,9 +4175,9 @@
             "open"
           ],
           "open_weights": true,
-          "price_blended": 0.048,
+          "price_blended": 0.0548,
           "context_length": 262144,
-          "score": 82.5,
+          "score": 81.5,
           "coverage": 60,
           "evidence": [
             {
@@ -4187,7 +4187,7 @@
               "src": "OpenRouter",
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
-              "display": "$0.048/M",
+              "display": "$0.0548/M",
               "norm": 93.3
             },
             {
@@ -4197,8 +4197,8 @@
               "src": "LMArena",
               "short_note": "盲投剥离长文加粗水分 · 更客观",
               "label": "文本·风格控制",
-              "display": "1452.2",
-              "norm": 71.0
+              "display": "1437.9",
+              "norm": 66.7
             }
           ]
         },
@@ -4215,7 +4215,7 @@
           "open_weights": true,
           "price_blended": 0.0998,
           "context_length": null,
-          "score": 76.8,
+          "score": 77.7,
           "coverage": 60,
           "evidence": [
             {
@@ -4226,7 +4226,7 @@
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
               "display": "$0.0998/M",
-              "norm": 84.9
+              "norm": 86.2
             },
             {
               "key": "arena_text_sc",
@@ -4241,8 +4241,8 @@
           ]
         },
         "open": {
-          "id": "gemma-4-31b-it",
-          "display": "Gemma 4 31B",
+          "id": "gemma-4-26b-a4b-it",
+          "display": "Gemma 4 26B A4B",
           "vendor": "google",
           "vendor_name": "Google DeepMind",
           "region": "Global",
@@ -4251,9 +4251,9 @@
             "open"
           ],
           "open_weights": true,
-          "price_blended": 0.048,
+          "price_blended": 0.0548,
           "context_length": 262144,
-          "score": 82.5,
+          "score": 81.5,
           "coverage": 60,
           "evidence": [
             {
@@ -4263,7 +4263,7 @@
               "src": "OpenRouter",
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
-              "display": "$0.048/M",
+              "display": "$0.0548/M",
               "norm": 93.3
             },
             {
@@ -4273,13 +4273,51 @@
               "src": "LMArena",
               "short_note": "盲投剥离长文加粗水分 · 更客观",
               "label": "文本·风格控制",
-              "display": "1452.2",
-              "norm": 71.0
+              "display": "1437.9",
+              "norm": 66.7
             }
           ]
         }
       },
       "top_candidates": [
+        {
+          "id": "gemma-4-26b-a4b-it",
+          "display": "Gemma 4 26B A4B",
+          "vendor": "google",
+          "vendor_name": "Google DeepMind",
+          "region": "Global",
+          "tier": [
+            "flash",
+            "open"
+          ],
+          "open_weights": true,
+          "price_blended": 0.0548,
+          "context_length": 262144,
+          "score": 81.5,
+          "coverage": 60,
+          "evidence": [
+            {
+              "key": "price_blended",
+              "zh": "混合单价",
+              "en": "Blended Price (3:1)",
+              "src": "OpenRouter",
+              "short_note": "3:1 输入输出加权价 · 越低越省",
+              "label": "混合单价",
+              "display": "$0.0548/M",
+              "norm": 93.3
+            },
+            {
+              "key": "arena_text_sc",
+              "zh": "文本·风格控制",
+              "en": "Text · Style Control",
+              "src": "LMArena",
+              "short_note": "盲投剥离长文加粗水分 · 更客观",
+              "label": "文本·风格控制",
+              "display": "1437.9",
+              "norm": 66.7
+            }
+          ]
+        },
         {
           "id": "gemma-4-31b-it",
           "display": "Gemma 4 31B",
@@ -4291,9 +4329,9 @@
             "open"
           ],
           "open_weights": true,
-          "price_blended": 0.048,
+          "price_blended": 0.0688,
           "context_length": 262144,
-          "score": 82.5,
+          "score": 80.6,
           "coverage": 60,
           "evidence": [
             {
@@ -4303,8 +4341,8 @@
               "src": "OpenRouter",
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
-              "display": "$0.048/M",
-              "norm": 93.3
+              "display": "$0.0688/M",
+              "norm": 90.7
             },
             {
               "key": "arena_text_sc",
@@ -4331,7 +4369,7 @@
           "open_weights": true,
           "price_blended": 0.0998,
           "context_length": null,
-          "score": 76.8,
+          "score": 77.7,
           "coverage": 60,
           "evidence": [
             {
@@ -4342,7 +4380,7 @@
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
               "display": "$0.0998/M",
-              "norm": 84.9
+              "norm": 86.2
             },
             {
               "key": "arena_text_sc",
@@ -4353,44 +4391,6 @@
               "label": "文本·风格控制",
               "display": "1456.5",
               "norm": 72.2
-            }
-          ]
-        },
-        {
-          "id": "gemma-4-26b-a4b-it",
-          "display": "Gemma 4 26B A4B",
-          "vendor": "google",
-          "vendor_name": "Google DeepMind",
-          "region": "Global",
-          "tier": [
-            "flash",
-            "open"
-          ],
-          "open_weights": true,
-          "price_blended": 0.0894,
-          "context_length": 262144,
-          "score": 76.5,
-          "coverage": 60,
-          "evidence": [
-            {
-              "key": "price_blended",
-              "zh": "混合单价",
-              "en": "Blended Price (3:1)",
-              "src": "OpenRouter",
-              "short_note": "3:1 输入输出加权价 · 越低越省",
-              "label": "混合单价",
-              "display": "$0.0894/M",
-              "norm": 86.2
-            },
-            {
-              "key": "arena_text_sc",
-              "zh": "文本·风格控制",
-              "en": "Text · Style Control",
-              "src": "LMArena",
-              "short_note": "盲投剥离长文加粗水分 · 更客观",
-              "label": "文本·风格控制",
-              "display": "1437.9",
-              "norm": 66.7
             }
           ]
         },
@@ -4407,7 +4407,7 @@
           "open_weights": true,
           "price_blended": 0.1125,
           "context_length": 1048576,
-          "score": 74.6,
+          "score": 75.5,
           "coverage": 60,
           "evidence": [
             {
@@ -4418,7 +4418,7 @@
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
               "display": "$0.113/M",
-              "norm": 83.4
+              "norm": 84.7
             },
             {
               "key": "arena_text_sc",
@@ -4445,7 +4445,7 @@
           "open_weights": true,
           "price_blended": 0.0425,
           "context_length": 131072,
-          "score": 73.1,
+          "score": 74.1,
           "coverage": 60,
           "evidence": [
             {
@@ -4456,7 +4456,7 @@
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
               "display": "$0.0425/M",
-              "norm": 94.6
+              "norm": 96.1
             },
             {
               "key": "arena_text_sc",
@@ -4483,7 +4483,7 @@
           "open_weights": true,
           "price_blended": 0.1375,
           "context_length": null,
-          "score": 72.5,
+          "score": 73.4,
           "coverage": 60,
           "evidence": [
             {
@@ -4494,7 +4494,7 @@
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
               "display": "$0.138/M",
-              "norm": 81.0
+              "norm": 82.2
             },
             {
               "key": "arena_text_sc",
@@ -4521,7 +4521,7 @@
           "open_weights": true,
           "price_blended": 0.055,
           "context_length": 131072,
-          "score": 72.1,
+          "score": 73.1,
           "coverage": 60,
           "evidence": [
             {
@@ -4532,7 +4532,7 @@
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
               "display": "$0.055/M",
-              "norm": 91.8
+              "norm": 93.2
             },
             {
               "key": "arena_text_sc",
@@ -4547,20 +4547,20 @@
           ]
         },
         {
-          "id": "mistral-5-nano",
-          "display": "Mistral 5 Nano",
-          "vendor": "mistral",
-          "vendor_name": "Mistral",
-          "region": "Global",
+          "id": "mimo-v2.6-flash",
+          "display": "MiMo-V2.6-Flash",
+          "vendor": "xiaomi",
+          "vendor_name": "小米 MiMo",
+          "region": "CN",
           "tier": [
             "flash",
             "open"
           ],
           "open_weights": true,
-          "price_blended": 0.0615,
+          "price_blended": 0.175,
           "context_length": 1048576,
-          "score": 71.5,
-          "coverage": 100,
+          "score": 72.4,
+          "coverage": 60,
           "evidence": [
             {
               "key": "price_blended",
@@ -4569,18 +4569,8 @@
               "src": "OpenRouter",
               "short_note": "3:1 输入输出加权价 · 越低越省",
               "label": "混合单价",
-              "display": "$0.0615/M",
-              "norm": 90.6
-            },
-            {
-              "key": "aa_intelligence",
-              "zh": "综合智能",
-              "en": "Intelligence Index",
-              "src": "AA",
-              "short_note": "4大支柱综合客观实测 · 0–100",
-              "label": "综合智能",
-              "display": "34.0",
-              "norm": 47.5
+              "display": "$0.175/M",
+              "norm": 79.2
             },
             {
               "key": "arena_text_sc",
@@ -4589,18 +4579,8 @@
               "src": "LMArena",
               "short_note": "盲投剥离长文加粗水分 · 更客观",
               "label": "文本·风格控制",
-              "display": "1418.8",
-              "norm": 61.1
-            },
-            {
-              "key": "aa_finance",
-              "zh": "财务会计",
-              "en": "Finance & Accounting Index",
-              "src": "AA",
-              "short_note": "财会准则与报表测算 · 0–100",
-              "label": "财务会计",
-              "display": "49.0",
-              "norm": 65.0
+              "display": "1450.2",
+              "norm": 70.4
             }
           ]
         }
@@ -5096,7 +5076,7 @@
             "open"
           ],
           "open_weights": true,
-          "price_blended": 0.123,
+          "price_blended": 0.246,
           "context_length": 1048576,
           "score": 80.8,
           "coverage": 60,
