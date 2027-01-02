@@ -27,15 +27,14 @@ const SRC_LABELS = {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('llmhub-theme', theme);
+  localStorage.setItem('llmhub-theme-v2', theme);
   const btn = document.getElementById('theme-toggle');
   if (btn) btn.textContent = theme === 'dark' ? '浅色' : '深色';
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('llmhub-theme');
-  const preferDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved || (preferDark ? 'dark' : 'light'));
+  const saved = localStorage.getItem('llmhub-theme-v2');
+  applyTheme(saved || 'dark');
 }
 
 function renderChrome(state, currentHash) {

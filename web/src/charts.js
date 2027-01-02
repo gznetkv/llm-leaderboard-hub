@@ -13,16 +13,16 @@ export function getThemeColors() {
   const cs = getComputedStyle(document.documentElement);
   const v = (k) => cs.getPropertyValue(k).trim();
   return {
-    ink: v('--ink') || '#18202c',
-    muted: v('--muted') || '#5f6b7c',
-    border: v('--border') || '#dfe4ec',
-    surface: v('--surface') || '#ffffff',
-    global: v('--global') || '#1d5b9b',
-    cn: v('--cn') || '#0f766e',
-    accent: v('--accent') || '#3d4fb8',
-    flash: v('--flash') || '#7c3aed',
-    open: v('--open') || '#366b2d',
-    warn: v('--warn') || '#b45309',
+    ink: v('--ink') || '#e8eef8',
+    muted: v('--muted') || '#8c9bb5',
+    border: v('--border-strong') || '#263449',
+    surface: v('--surface-solid') || '#111827',
+    global: v('--global') || '#38bdf8',
+    cn: v('--cn') || '#2dd4bf',
+    accent: v('--accent') || '#818cf8',
+    flash: v('--flash') || '#c084fc',
+    open: v('--open') || '#4ade80',
+    warn: v('--warn') || '#fbbf24',
   };
 }
 
