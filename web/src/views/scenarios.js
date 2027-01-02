@@ -92,27 +92,21 @@ export function renderScenariosView(root, state) {
     `).join('');
 
     root.innerHTML = `
-      <div class="view-head">
+      <div class="view-head" style="margin-bottom:12px;padding-bottom:10px">
         <div>
           <h1>财税与咨询场景选型</h1>
-          <p class="view-desc">按典型业务任务挑选相关公开指标做场景内归一化加权（仅用于本场景参考排序，不代表通用总分），分别给出国外最佳、国内最佳、开源可私有化最佳。点 <strong>?</strong> 可查看各权重指标的具体考法。</p>
+          <p class="view-desc">选择业务场景直接查看国外最佳、国内最佳与开源可私有化最佳；右侧可直接向问答助手追问。</p>
         </div>
-      </div>
-
-      <div class="disclaimer-bar" role="alert">
-        <strong>合规提示：</strong>${esc(state.scenarios?.disclaimer || '')}
       </div>
 
       <div class="sc-tabs">
         ${list.map((s) => `<button type="button" class="sc-btn ${s.id === sc.id ? 'active' : ''}" data-sc="${esc(s.id)}">${esc(s.name)}</button>`).join('')}
       </div>
 
-      <div style="margin-bottom:8px">
-        <h2 style="margin:0 0 4px;font-size:18px">${esc(sc.name)}</h2>
-        <p style="margin:0;color:var(--muted);font-size:13.5px">${esc(sc.summary)}</p>
+      <div style="margin-bottom:12px">
+        <h2 style="margin:0 0 3px;font-size:17px">${esc(sc.name)}</h2>
+        <p style="margin:0;color:var(--muted);font-size:13px">${esc(sc.summary)}</p>
       </div>
-
-      <div class="sc-metric-list">${metricCardsHtml}</div>
 
       <div class="picks-grid">
         ${renderPickCard(
@@ -126,6 +120,16 @@ export function renderScenariosView(root, state) {
       </div>
 
       ${sc.tip ? `<div class="sc-tip"><strong>落地建议：</strong>${esc(sc.tip)}</div>` : ''}
+
+      <details class="collapse-note">
+        <summary>查看本场景 ${sc.metrics.length} 项评分权重与合规提示 ▾</summary>
+        <div class="collapse-note-body">
+          <div class="sc-metric-list" style="margin-top:4px">${metricCardsHtml}</div>
+          <div class="disclaimer-bar" role="alert" style="margin:8px 0 0">
+            <strong>合规提示：</strong>${esc(state.scenarios?.disclaimer || '')}
+          </div>
+        </div>
+      </details>
 
       <div class="panel">
         <div class="panel-head">

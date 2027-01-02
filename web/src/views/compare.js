@@ -156,27 +156,32 @@ export function renderCompareView(root, state) {
   root.innerHTML = `
     <div class="view-head">
       <div>
-        <h1>国内 vs 国外</h1>
-        <p class="view-desc">按统计量纲分别衡量真实差距：拒绝把 Elo / ECI 这类无零点分数直接相除制造“96% 几乎持平”的错觉。点击任意 <strong>?</strong> 可查看指标详解，点击任意分数单元格可核对取分变体。</p>
-      </div>
-    </div>
-
-    <div class="scale-guide-grid">
-      <div class="scale-card">
-        <strong>① 百分制指数 / 准确率（0–100 / %）</strong>
-        <p style="margin:0">有真实零点。既看<strong>绝对分差 / 百分点 (pp)</strong>，也看<strong>达国外榜首的百分比</strong>，同时结合两边处于 40 分攻坚区还是 90 分饱和区来判断。</p>
-      </div>
-      <div class="scale-card">
-        <strong>② 真人盲测分（LMArena Elo）</strong>
-        <p style="margin:0">无零点（1524 ÷ 1590 = 96% 是统计假象）。官方用 400 分制对数公式换算为<strong>两两匿名盲测预期胜率</strong>：50%:50% 为均势，差 66 分实际约 41%:59% 四六开。</p>
-      </div>
-      <div class="scale-card">
-        <strong>③ 跨代能力指数（Epoch ECI）</strong>
-        <p style="margin:0">无零点（锚定 Claude 3.5 Sonnet=130、GPT-5=150，20 点 ≈ 1 代）。最客观的读法是看<strong>代际跨度</strong>与<strong>国外前沿达到同分的时间差（追赶月数）</strong>。</p>
+        <h1>国内外真实差距</h1>
+        <p class="view-desc">按统计量纲分治衡量国内榜首 vs 国外榜首的真实差距，拒绝无零点分数直接相除的错觉。</p>
       </div>
     </div>
 
     <div class="compare-grid">${tilesHtml}</div>
+
+    <details class="collapse-note">
+      <summary>为什么分三把尺子衡量差距？（百分制 / Elo 胜率 / ECI 追赶月数说明）▾</summary>
+      <div class="collapse-note-body">
+        <div class="scale-guide-grid" style="margin:4px 0 0">
+          <div class="scale-card">
+            <strong>① 百分制指数 / 准确率（0–100 / %）</strong>
+            <p style="margin:0">有真实零点。既看<strong>绝对分差 / 百分点 (pp)</strong>，也看<strong>达国外榜首的百分比</strong>。</p>
+          </div>
+          <div class="scale-card">
+            <strong>② 真人盲测分（LMArena Elo）</strong>
+            <p style="margin:0">无零点。用官方 400 分制对数公式换算为<strong>匿名盲测预期胜率</strong>（50%:50% 为均势）。</p>
+          </div>
+          <div class="scale-card">
+            <strong>③ 跨代能力指数（Epoch ECI）</strong>
+            <p style="margin:0">无零点（20 点 ≈ 1 代）。客观读法是看<strong>代际跨度</strong>与<strong>国外前沿追赶月数</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </details>
 
     <div class="dual-chart-grid">
       <div class="panel" style="margin-bottom:0">

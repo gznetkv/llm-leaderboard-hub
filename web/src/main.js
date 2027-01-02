@@ -10,12 +10,12 @@ import { renderBoardsView } from './views/boards.js';
 import { renderScenariosView } from './views/scenarios.js';
 
 const ROUTES = [
-  { hash: '#/top', label: '顶尖对决', render: renderTopView },
-  { hash: '#/compare', label: '国内 vs 国外', render: renderCompareView },
+  { hash: '#/top', label: '总览与榜单', render: renderTopView },
+  { hash: '#/compare', label: '国内外差距', render: renderCompareView },
   { hash: '#/cn', label: '国内互比', render: renderCnView },
   { hash: '#/tiers', label: '旗舰 vs Flash', render: renderTiersView },
+  { hash: '#/scenarios', label: '财税选型', render: renderScenariosView },
   { hash: '#/boards', label: '榜单百科', render: renderBoardsView },
-  { hash: '#/scenarios', label: '财税场景选型', render: renderScenariosView },
 ];
 
 const SRC_LABELS = {
@@ -38,6 +38,20 @@ function initTheme() {
 }
 
 function renderChrome(state, currentHash) {
+  const sources = state.meta?.sources || {};
+  const srcEntries = Object.entries(SRC_LABELS);
+  const okCount = srcEntries.filter(([k]) => (sources[k]?.status || 'missing') === 'ok').length;
+  const staleItems = Object.entries(sources).filter(([, s]) => s.status === 'stale');
+  const pills = srcEntries.map(([k, info]) => {
+    const s = sources[k] || { status: 'missing' };
+    const st = s.status || 'missing';
+    const stText = st === 'ok' ? '正常' : (st === 'stale' ? '回退旧快照' : '未启用');
+    return `<a class="health-row ${esc(st)}" href="${esc(info.url)}" target="_blank" rel="noopener noreferrer">
+      <span><span class="src-dot" style="display:inline-block;margin-right:6px"></span>${esc(info.name)}</span>
+      <span class="health-st">${stText}${s.count ? ` · ${s.count}` : ''}</span>
+    </a>`;
+  }).join('');
+
   const topbar = document.getElementById('topbar');
   topbar.innerHTML = `
     <div class="topbar-inner">
@@ -49,41 +63,59 @@ function renderChrome(state, currentHash) {
         ${ROUTES.map((r) => `<a class="nav-tab ${r.hash === currentHash ? 'active' : ''}" href="${r.hash}">${esc(r.label)}</a>`).join('')}
       </nav>
       <div class="topbar-meta">
-        <span class="updated-text">更新：${esc(fmtDate(state.meta?.generated_at))}</span>
+        <div class="health-wrap">
+          <button id="health-toggle" class="health-btn ${staleItems.length ? 'warn' : 'ok'}" type="button" aria-expanded="false" title="查看数据源同步状态">
+            <span class="src-dot"></span>
+            <span>${okCount}/${srcEntries.length} 源在线</span>
+          </button>
+          <div id="health-popover" class="health-popover hidden">
+            <div class="health-pop-head">
+              <strong>实时数据源同步</strong>
+              <span>更新：${esc(fmtDate(state.meta?.generated_at))}</span>
+            </div>
+            <div class="health-pop-list">${pills}</div>
+            <div class="health-pop-foot">已收录 ${state.meta?.models_total ?? 0} 模型 · ${state.meta?.vendors_total ?? 0} 厂商（国内 ${state.meta?.cn_vendors_total ?? 0} 家）</div>
+          </div>
+        </div>
         <button id="agent-open-btn" class="agent-nav-btn" type="button">问答助手</button>
-        <button id="theme-toggle" class="theme-btn" type="button">深色</button>
+        <button id="theme-toggle" class="theme-btn" type="button">浅色</button>
       </div>
     </div>
   `;
   const btn = document.getElementById('theme-toggle');
-  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
   btn.textContent = cur === 'dark' ? '浅色' : '深色';
   document.getElementById('agent-open-btn')?.addEventListener('click', () => toggleAgentDrawer());
   btn.addEventListener('click', () => {
     const next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
     applyTheme(next);
-    // 重绘当前视图以同步 ECharts 主题色
     navigate(state);
   });
 
-  // 数据源状态条
-  const banner = document.getElementById('status-banner');
-  const sources = state.meta?.sources || {};
-  const pills = Object.entries(SRC_LABELS).map(([k, info]) => {
-    const s = sources[k] || { status: 'missing' };
-    const st = s.status || 'missing';
-    const stText = st === 'ok' ? '正常' : (st === 'stale' ? '回退旧快照' : '未启用');
-    return `<a class="src-pill ${esc(st)}" href="${esc(info.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.reason || s.note || '')}"><span class="src-dot"></span>${esc(info.name)} · ${stText}</a>`;
-  }).join('');
+  const healthBtn = document.getElementById('health-toggle');
+  const healthPop = document.getElementById('health-popover');
+  healthBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const hidden = healthPop?.classList.toggle('hidden');
+    healthBtn.setAttribute('aria-expanded', String(!hidden));
+  });
+  if (!window.__healthDocCloseBound) {
+    window.__healthDocCloseBound = true;
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('health-popover');
+      const hb = document.getElementById('health-toggle');
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !hb?.contains(e.target)) {
+        pop.classList.add('hidden');
+        hb?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
-  const staleItems = Object.entries(sources).filter(([, s]) => s.status === 'stale');
-  banner.innerHTML = `
-    <div class="status-strip">
-      ${pills}
-      <span>已收录 ${state.meta?.models_total ?? 0} 模型 / ${state.meta?.vendors_total ?? 0} 厂商（国内 ${state.meta?.cn_vendors_total ?? 0} 家）</span>
-    </div>
-    ${staleItems.length ? `<div class="stale-alert">部分数据源在线抓取失败，已保留上次本地快照：${staleItems.map(([k, s]) => `${SRC_LABELS[k]?.name || k}（${esc(s.reason || 'stale')}）`).join('；')}</div>` : ''}
-  `;
+  // 仅在异常回退时才显示告警条，平时零噪音
+  const banner = document.getElementById('status-banner');
+  banner.innerHTML = staleItems.length
+    ? `<div class="stale-alert">部分数据源在线抓取失败，已保留上次本地快照：${staleItems.map(([k, s]) => `${SRC_LABELS[k]?.name || k}（${esc(s.reason || 'stale')}）`).join('；')}</div>`
+    : '';
 
   const footer = document.getElementById('footer');
   footer.innerHTML = `
